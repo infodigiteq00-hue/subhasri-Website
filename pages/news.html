@@ -1,0 +1,42 @@
+<!--
+title: News & Events
+description: News, events and milestones from Subhasri Pigments: celebrations, safety weeks, CSR initiatives, exhibitions, awards and certifications.
+group: news
+-->
+<section class="nw-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">News &amp; Events</span></nav>
+    <div class="nw-hero__head">
+      <h1 class="h-xl">News<br>&amp; Events</h1>
+      <p class="lede">What has been happening at Subhasri: celebrations, safety weeks, work in our community, and the milestones along the way. <b>{{news_count}} entries.</b></p>
+    </div>
+    <article class="feat">{{news_featured}}</article>
+  </div>
+</section>
+
+<section class="nw-body" aria-label="Timeline">
+  <div class="wrap">
+    <div class="nw-bar">
+      <nav class="nw-years" aria-label="Jump to a year">{{news_years}}</nav>
+      <div class="nw-filter" role="group" aria-label="Show">
+        <button type="button" class="chip" data-show="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-show="event" aria-pressed="false">Events</button>
+        <button type="button" class="chip" data-show="csr" aria-pressed="false">CSR</button>
+        <button type="button" class="chip" data-show="milestone" aria-pressed="false">Milestones</button>
+      </div>
+    </div>
+    <div class="tl2" data-timeline>
+{{news_timeline}}
+    </div>
+  </div>
+</section>
+
+<section class="sec arch" aria-labelledby="arch-title">
+  <div class="wrap arch__head">
+    <span class="eyebrow">From the archive</span>
+    <h2 id="arch-title" class="h-l">Earlier moments.</h2>
+  </div>
+  <div class="arch__strip" data-drag-scroll>{{news_archive}}</div>
+</section>
+
+<a class="next-page" href="gallery.html"><div class="wrap"><div><small>Next</small><strong>Gallery</strong></div><span class="round" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a>

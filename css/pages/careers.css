@@ -1,0 +1,46 @@
+/* Careers: rising steps, a moving reel of team photos, training cards, the application */
+.cr-hero { padding: 130px 0 clamp(50px, 7vw, 90px); background: linear-gradient(180deg, #f3f6ff, #fff); }
+.cr-hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(30px, 5vw, 80px); align-items: end; }
+.cr-hero__copy { display: grid; gap: 22px; justify-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; height: 380px; }
+.steps li { display: grid; align-content: end; gap: 4px; padding: 18px 16px; border-radius: 18px 18px 6px 6px; color: #fff; height: calc(30% + var(--i) * 23%); transform-origin: 50% 100%; transform: scaleY(var(--grow, 0)); transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 140ms);
+  background: linear-gradient(180deg, color-mix(in srgb, #26409a calc(100% - var(--i) * 30%), #15893f), color-mix(in srgb, #18258f calc(100% - var(--i) * 30%), #07764b)); }
+.steps.is-up li { --grow: 1; }
+.steps b { font-size: clamp(20px, 2vw, 28px); font-weight: 500; }
+.steps span { font-size: 12.5px; color: rgba(255, 255, 255, .78); line-height: 1.35; }
+
+.cr-why__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(30px, 6vw, 90px); align-items: end; }
+.cr-why__big { font-size: clamp(26px, 3vw, 42px); line-height: 1.25; letter-spacing: -.02em; }
+
+.cr-life { padding: clamp(60px, 8vw, 110px) 0; background: #0d1424; color: #fff; overflow: hidden; }
+.cr-life .eyebrow { color: rgba(255, 255, 255, .6); }
+.cr-life .lede { color: rgba(255, 255, 255, .75); }
+.cr-life__head { display: grid; gap: 18px; margin-bottom: 40px; max-width: 900px; }
+.reel { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.reel__track { display: flex; gap: 14px; width: max-content; animation: cr-reel 60s linear infinite; }
+.reel:hover .reel__track { animation-play-state: paused; }
+.reel__track img { height: clamp(220px, 28vw, 340px); width: auto; border-radius: 18px; object-fit: cover; aspect-ratio: auto; }
+@keyframes cr-reel { to { transform: translateX(-50%); } }
+
+.cr-train__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 90px); align-items: start; }
+.cr-train__copy { display: grid; gap: 18px; position: sticky; top: 120px; }
+.train { display: grid; gap: 14px; }
+.train__card { display: grid; grid-template-columns: 60px 1fr; gap: 6px 20px; padding: 28px; border-radius: 22px; border: 1px solid var(--line); background: #fff; }
+.train__card span { grid-row: span 2; font-size: 34px; font-weight: 500; color: transparent; -webkit-text-stroke: 1.2px var(--blue); line-height: 1; }
+.train__card h3 { font-size: 21px; }
+.train__card p { color: var(--muted); }
+
+.cr-apply__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
+.cr-apply__copy { display: grid; gap: 18px; }
+
+@media (max-width: 1000px) {
+  .cr-hero__grid, .cr-why__grid, .cr-train__grid, .cr-apply__grid { grid-template-columns: 1fr; }
+  .cr-train__copy { position: static; }
+  .steps { height: 280px; }
+}
+@media (max-width: 520px) { .steps span { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .steps li { transform: none; transition: none; }
+  .reel__track { animation: none; }
+  .reel { overflow-x: auto; }
+}

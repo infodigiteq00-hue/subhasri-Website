@@ -1,0 +1,77 @@
+<!--
+title: Supplier Registration
+description: Register as a vendor to Subhasri Pigments. See the raw materials and equipment we buy, and send us your details.
+group: contact
+-->
+<section class="sp-hero">
+  <div class="wrap sp-hero__grid">
+    <div class="sp-hero__copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Contact</span><span aria-hidden="true">/</span><span aria-current="page">Supplier</span></nav>
+      <h1 class="h-xl">Partner<br>with <span class="grad">us.</span></h1>
+      <p class="lede">Subhasri believes in quality and consistency in its raw materials as much as in its finished products. We value long-term relationships over short-term gains, and we'd love to work with people who think the same way.</p>
+      <a class="btn btn--primary" href="#register">Register as a vendor</a>
+    </div>
+    <div class="sp-photos" aria-hidden="true">
+      <img class="sp-photo sp-photo--a" src="assets/pages/supplier/vendor-1.webp" alt="" width="840" height="400">
+      <img class="sp-photo sp-photo--b" src="assets/pages/supplier/vendor-2.webp" alt="" width="840" height="400">
+      <span class="sp-stamp">Long-term<br>partners</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec sp-mats" aria-labelledby="mats-title">
+  <div class="wrap">
+    <header class="sp-mats__head">
+      <div><span class="eyebrow">What we buy</span><h2 id="mats-title" class="h-l">{{materials_count}} raw materials and supplies.</h2></div>
+      <p class="lede">Tick what you can supply. Your choices go straight into the registration form below.</p>
+    </header>
+    <div class="matbox">
+      <div class="matbox__bar">
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" placeholder="Search materials" aria-label="Search materials" data-mat-search></label>
+        <p class="matbox__count" aria-live="polite"><b data-mat-count>0</b> selected</p>
+      </div>
+      <div class="mats" data-mats role="group" aria-label="Raw materials">{{materials}}</div>
+      <p class="mats__none" data-mat-none hidden>Nothing matches. Choose “Other” and tell us in the details.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--soft sp-form" id="register" aria-labelledby="reg-title">
+  <div class="wrap sp-form__grid">
+    <div class="sp-form__side">
+      <span class="eyebrow">Vendor registration</span>
+      <h2 id="reg-title" class="h-l">Tell us about your company.</h2>
+      <div class="picked" data-picked><p class="picked__empty">No materials ticked yet. <a href="#mats-title">Choose above ↑</a></p></div>
+    </div>
+    <form class="form-card" data-mailto="dhananjay.s@subhasripigments.com" data-subject="Vendor registration" data-supplier novalidate>
+      <div class="field"><label for="v-org">Organisation <span class="req">*</span></label><input id="v-org" name="organisation" autocomplete="organization" required data-label="Organisation"></div>
+      <div class="form-grid form-grid--3">
+        <div class="field"><label for="v-first">First name <span class="req">*</span></label><input id="v-first" name="first" autocomplete="given-name" required data-label="First name"></div>
+        <div class="field"><label for="v-middle">Middle name</label><input id="v-middle" name="middle" autocomplete="additional-name" data-label="Middle name"></div>
+        <div class="field"><label for="v-last">Last name <span class="req">*</span></label><input id="v-last" name="last" autocomplete="family-name" required data-label="Last name"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="v-desig">Designation</label><input id="v-desig" name="designation" autocomplete="organization-title" data-label="Designation"></div>
+        <div class="field"><label for="v-country">Country <span class="req">*</span></label><select id="v-country" name="country" autocomplete="country-name" required data-label="Country">{{countries}}</select></div>
+        <div class="field span-2"><label for="v-addr">Address</label><input id="v-addr" name="address" autocomplete="street-address" data-label="Address"></div>
+        <div class="field"><label for="v-city">City</label><input id="v-city" name="city" autocomplete="address-level2" data-label="City"></div>
+        <div class="field"><label for="v-zip">Zip</label><input id="v-zip" name="zip" autocomplete="postal-code" data-label="Zip"></div>
+        <div class="field"><label for="v-phone">Phone</label><input id="v-phone" name="phone" type="tel" autocomplete="tel" data-label="Phone"></div>
+        <div class="field"><label for="v-mobile">Mobile <span class="req">*</span></label><input id="v-mobile" name="mobile" type="tel" autocomplete="tel" required data-label="Mobile"></div>
+        <div class="field"><label for="v-fax">Fax</label><input id="v-fax" name="fax" type="tel" data-label="Fax"></div>
+        <div class="field"><label for="v-email">Email <span class="req">*</span></label><input id="v-email" name="email" type="email" autocomplete="email" required data-label="Email"></div>
+        <div class="field span-2"><label for="v-web">Website</label><input id="v-web" name="website" type="url" autocomplete="url" placeholder="https://" data-label="Website"></div>
+      </div>
+      <fieldset class="field picks" data-required-group>
+        <legend>Nature of business <span class="req">*</span></legend>
+        <label><input type="radio" name="nature" value="Manufacturer" data-label="Nature of business"><span>Manufacturer</span></label>
+        <label><input type="radio" name="nature" value="Dealer" data-label="Nature of business"><span>Dealer</span></label>
+      </fieldset>
+      <div class="field"><label for="v-details">Details (if any)</label><textarea id="v-details" name="details" rows="3" data-label="Details"></textarea></div>
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">Register</button>
+        <p class="form-note" data-form-note>Sending opens your email app with your registration filled in.</p>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<!--
+title: CSR
+description: Subhasri Pigments' corporate social responsibility: smart boards and libraries for local schools, a planetarium, healthcare, women's empowerment and water harvesting around Ankleshwar.
+group: csr
+-->
+<section class="cs-hero">
+  <div class="wrap cs-hero__grid">
+    <div class="cs-hero__copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">CSR</span></nav>
+      <h1 class="h-xl">Giving<br><span class="grad">back.</span></h1>
+      <p class="lede">A company is part of the place it works in. Around Ankleshwar, we put our resources into schools, hospitals, women's groups and the land itself.</p>
+    </div>
+    <div class="cs-impact">
+      <div class="impact impact--big"><b data-count-to="{{csr_total}}">{{csr_total}}</b><span>initiatives in our community</span></div>
+      <div class="impact"><b data-count-to="{{csr_education}}">{{csr_education}}</b><span>for schools and students</span></div>
+      <div class="impact"><b data-count-to="300">300</b><span>students at Sengpur's 158-year-old school, now with a smart board</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-body" aria-label="Our initiatives">
+  <div class="wrap">
+    <div class="cs-filter" role="group" aria-label="Show initiatives">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All <small>{{csr_total}}</small></button>
+      {{csr_filters}}
+    </div>
+    <div class="stories" data-stories>
+{{csr_stories}}
+    </div>
+  </div>
+</section>
+
+<a class="cs-eemika" href="eemika.html">
+  <div class="wrap cs-eemika__grid">
+    <span class="cs-eemika__mark" aria-hidden="true">EeMiKa</span>
+    <div><small>Our education programme</small><strong>EeMiKa: empowering minds for a brighter future →</strong></div>
+  </div>
+</a>

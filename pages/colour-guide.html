@@ -1,0 +1,58 @@
+<!--
+title: Colour Guide
+description: Find the right Subhasri phthalocyanine blue or green grade for your paint, ink or plastic application, with masstone and tint colours and suitability ratings for every grade.
+group: customers
+-->
+<section class="cg-hero">
+  <div class="wrap cg-hero__grid">
+    <div class="cg-hero__copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Customers</span><span aria-hidden="true">/</span><span aria-current="page">Colour Guide</span></nav>
+      <h1 class="h-xl">Colour<br><span class="grad">Guide</span></h1>
+      <p class="lede">Every grade we make, its masstone and tint, and how it performs in paint, ink and plastic. Pick your application to find yours.</p>
+      <a class="btn btn--primary" href="#finder">Find a grade</a>
+    </div>
+    <div class="fan" data-fan aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="finder" id="finder" aria-labelledby="finder-title">
+  <div class="wrap">
+    <h2 id="finder-title" class="visually-hidden">Find a grade</h2>
+    <div class="fam" role="tablist" aria-label="Application">
+      <button class="fam__tab" role="tab" type="button" data-family="paint" aria-selected="true"><img src="assets/pages/colour/paint.webp" alt="" width="573" height="425"><span><b>Paint &amp; textile</b><small>Water-based · Alkyd · Alkyd melamine</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="ink" aria-selected="false"><img src="assets/pages/colour/ink.webp" alt="" width="552" height="407"><span><b>Ink</b><small>Water-based · PU · Vinyl · NC · DEG · Oil-based</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="plastic" aria-selected="false"><img src="assets/pages/colour/plastic.webp" alt="" width="573" height="420"><span><b>Plastic</b><small>LDPE · PVC · Fibre</small></span></button>
+    </div>
+
+    <div class="filters" aria-label="Filters">
+      <div class="filters__row">
+        <span class="filters__label">Used in</span>
+        <div class="filters__chips" data-subs></div>
+      </div>
+      <div class="filters__row">
+        <span class="filters__label">Colour index</span>
+        <div class="filters__chips" data-cis></div>
+      </div>
+      <div class="filters__foot">
+        <label class="switch"><input type="checkbox" data-ronly><span></span>Recommended only</label>
+        <p class="filters__count" aria-live="polite"><b data-count>0</b> grades</p>
+        <button type="button" class="filters__reset" data-reset>Reset</button>
+      </div>
+    </div>
+
+    <ul class="grades" data-grades></ul>
+    <p class="grades__empty" data-empty hidden>No grade matches all of those. Try fewer filters, or <a href="index.html#contact">ask us</a>: we make application-specific grades.</p>
+
+    <div class="legend" aria-label="Key">
+      <span><i class="dot dot--r"></i>R · Recommended</span>
+      <span><i class="dot dot--s"></i>S · Suitable</span>
+      <span><i class="dot dot--ns"></i>NS · Not suitable</span>
+      <span><i class="dot dot--na"></i>Not rated</span>
+      <p>Swatches are on-screen approximations of masstone and tint. For an exact match, ask us for a sample.</p>
+    </div>
+  </div>
+</section>
+
+{{colour_data}}
+
+<a class="next-page" href="packaging.html"><div class="wrap"><div><small>Next</small><strong>Packaging</strong></div><span class="round" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a>

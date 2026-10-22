@@ -1,0 +1,15 @@
+# reference material: keep only what the page builder needs
+ref/*
+!ref/pages/
+ref/pages/*
+!ref/pages/posts.json
+!ref/pages/colour-guide.json
+!ref/pages/lists.json
+!ref/pages/process.py
+!ref/tools/
+
+# build output and leftovers
+dist/
+__pycache__/
+*.pyc
+.DS_Store

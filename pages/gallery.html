@@ -1,0 +1,34 @@
+<!--
+title: Gallery
+description: Life at Subhasri Pigments in pictures: festivals, safety weeks, World Environment Day, training, sport and exhibitions.
+group: news
+header: dark
+-->
+<section class="ga-hero">
+  <div class="ga-collage" aria-hidden="true" data-collage>
+    <img src="assets/pages/gallery/79th-independence-day-celebration-2025/00-t.webp" alt="" style="--x:3%;--y:15%;--r:-6deg;--w:17%;--z:2">
+    <img src="assets/pages/gallery/world-environment-day-2026/00-t.webp" alt="" style="--x:76%;--y:17%;--r:5deg;--w:14%;--z:3">
+    <img src="assets/pages/gallery/china-booth-2023/00-t.webp" alt="" style="--x:55%;--y:50%;--r:-3deg;--w:22%;--z:2">
+    <img src="assets/pages/gallery/55th-safety-week-celebration-2026/00-t.webp" alt="" style="--x:4%;--y:87%;--r:4deg;--w:14%;--z:1">
+    <img src="assets/pages/gallery/ganesh-chaturthi-celebration-2026-2/00-t.webp" alt="" style="--x:83%;--y:58%;--r:-8deg;--w:14%;--z:1">
+  </div>
+  <div class="wrap ga-hero__copy">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>News &amp; Events</span><span aria-hidden="true">/</span><span aria-current="page">Gallery</span></nav>
+    <h1 class="h-xl">Gallery</h1>
+    <p class="lede">Life at Subhasri in pictures. <b>{{gallery_albums_n}} albums · {{gallery_total}} photos.</b></p>
+  </div>
+</section>
+
+<section class="ga-body" aria-label="Albums">
+  <div class="wrap">
+    <div class="ga-filter" role="group" aria-label="Show albums">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      {{gallery_filters}}
+    </div>
+    <div class="masonry" data-masonry>
+{{gallery_albums}}
+    </div>
+  </div>
+</section>
+
+<a class="next-page" href="csr.html"><div class="wrap"><div><small>Next</small><strong>CSR</strong></div><span class="round" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a>

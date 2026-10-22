@@ -1,0 +1,46 @@
+/* Products: the index follows the product on screen, the page takes on its
+   colour, and each dish turns a little as it passes. */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-catalogue]');
+  if (!root) return;
+  var prods = Array.prototype.slice.call(root.querySelectorAll('.prod'));
+  var links = Array.prototype.slice.call(root.querySelectorAll('.pr-index a'));
+  var meter = root.querySelector('.pr-index__meter');
+  var main = document.querySelector('main');
+  prods.forEach(function (p) { p.style.setProperty('--tone', p.dataset.tone); });
+  var current = -1;
+
+  function setActive(i) {
+    if (i === current) return;
+    current = i;
+    links.forEach(function (a, j) { a.classList.toggle('is-on', j === i); if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    prods.forEach(function (p, j) { if (j === i) p.classList.add('is-on'); });
+    main.style.setProperty('--tint', prods[i].dataset.tone);
+    // keep the active chip visible in the scrolling strip on small screens
+    var a = links[i], ol = a.parentNode.parentNode;
+    if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: a.offsetLeft - 20, behavior: SP.reduced ? 'auto' : 'smooth' });
+  }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, best = 0;
+    prods.forEach(function (p, i) {
+      var r = p.getBoundingClientRect();
+      if (r.top < vh * 0.5) best = i;
+      if (!SP.reduced) {
+        var k = SP.clamp((vh - r.top) / (vh + r.height), 0, 1) - 0.5;   // -0.5 … 0.5 as it passes
+        var img = p.querySelector('.prod__img img');
+        img.style.setProperty('--float', (k * -40).toFixed(1) + 'px');
+        img.style.setProperty('--spin', (k * 14).toFixed(2) + 'deg');
+      }
+    });
+    setActive(best);
+    var r0 = prods[0].getBoundingClientRect(), rN = prods[prods.length - 1].getBoundingClientRect();
+    if (meter) meter.style.setProperty('--pm', SP.clamp((vh * 0.5 - r0.top) / (rN.bottom - r0.top), 0, 1).toFixed(3));
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();

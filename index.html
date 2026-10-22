@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhasri Pigments · House of premium quality pigments</title>
+<meta name="description" content="Subhasri Pigments manufactures copper phthalocyanine blue and green pigments in Ankleshwar, Gujarat. ISO 9001 & ISO 14001 certified, Three Star Export House.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonts load without holding up the first paint -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="css/site.css?v=56">
+<link rel="stylesheet" href="css/pages.css?v=44">
+<link rel="icon" href="assets/favicon.png">
+<!-- the globe's textures start downloading with the page, not after the script -->
+<link rel="modulepreload" href="js/pigment-globe.min.js?v=39">
+<link rel="preload" as="image" href="assets/earth/earth-day.jpg">
+<link rel="preload" as="image" href="assets/earth/earth-mask.png">
+</head>
+<body>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<!-- site-header -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Subhasri Pigments, home"><img src="assets/logo-300.webp" alt="Subhasri" width="147" height="30"></a>
+    <nav class="nav" aria-label="Main"><ul class="nav__list"><li class="nav__item has-menu"><button class="nav__top" type="button" aria-expanded="false" aria-controls="menu-company">Company<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__panel" id="menu-company"><a href="company-profile.html"><b>Company Profile</b><span>The company at a glance</span></a><a href="about-us.html"><b>About Us</b><span>Our story since 1989</span></a><a href="why-subhasri.html"><b>Why Subhasri?</b><span>Six reasons customers stay</span></a><a href="our-plants.html"><b>Our Plants</b><span>Automated, grit-free production</span></a><a href="lab-and-rd.html"><b>Lab and R&amp;D</b><span>Testing, development, master samples</span></a><a href="policy-certification.html"><b>Policy &amp; Certification</b><span>ISO, Export House, EcoVadis</span></a></div></li><li class="nav__item has-menu"><button class="nav__top" type="button" aria-expanded="false" aria-controls="menu-customers">Customers<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__panel" id="menu-customers"><a href="products.html"><b>Products</b><span>The full phthalocyanine range</span></a><a href="colour-guide.html"><b>Colour Guide</b><span>Find the grade for your application</span></a><a href="packaging.html"><b>Packaging</b><span>Clean, plastic-free valve bags</span></a></div></li><li class="nav__item"><a class="nav__top" href="environment.html">Environment</a></li><li class="nav__item has-menu"><button class="nav__top" type="button" aria-expanded="false" aria-controls="menu-news">News & Events<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__panel" id="menu-news"><a href="news.html"><b>News &amp; Events</b><span>Milestones and moments</span></a><a href="gallery.html"><b>Gallery</b><span>Life at Subhasri in pictures</span></a></div></li><li class="nav__item has-menu"><button class="nav__top" type="button" aria-expanded="false" aria-controls="menu-csr">CSR<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__panel" id="menu-csr"><a href="csr.html"><b>CSR</b><span>Education, health and community</span></a><a href="eemika.html"><b>EeMiKa</b><span>Empowering minds for a brighter future</span></a></div></li><li class="nav__item has-menu"><button class="nav__top" type="button" aria-expanded="false" aria-controls="menu-contact">Contact<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav__panel" id="menu-contact"><a href="contact-us.html"><b>Contact Us</b><span>Factory address and enquiries</span></a><a href="careers.html"><b>Careers</b><span>Grow with Subhasri</span></a><a href="supplier.html"><b>Supplier</b><span>Register as a vendor</span></a></div></li></ul></nav>
+    <a class="btn btn--primary nav__cta" href="#contact">Request a call back</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <nav class="mnav__inner" aria-label="Menu"><details class="mnav__group"><summary>Company<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div><a href="company-profile.html">Company Profile</a><a href="about-us.html">About Us</a><a href="why-subhasri.html">Why Subhasri?</a><a href="our-plants.html">Our Plants</a><a href="lab-and-rd.html">Lab and R&amp;D</a><a href="policy-certification.html">Policy &amp; Certification</a></div></details><details class="mnav__group"><summary>Customers<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div><a href="products.html">Products</a><a href="colour-guide.html">Colour Guide</a><a href="packaging.html">Packaging</a></div></details><a class="mnav__solo" href="environment.html">Environment</a><details class="mnav__group"><summary>News & Events<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div><a href="news.html">News &amp; Events</a><a href="gallery.html">Gallery</a></div></details><details class="mnav__group"><summary>CSR<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div><a href="csr.html">CSR</a><a href="eemika.html">EeMiKa</a></div></details><details class="mnav__group"><summary>Contact<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div><a href="contact-us.html">Contact Us</a><a href="careers.html">Careers</a><a href="supplier.html">Supplier</a></div></details><a class="btn btn--primary" href="#contact">Request a call back</a></nav>
+  </div>
+</header>
+<!-- /site-header -->
+
+<main id="top">
+  <!-- 1 · welcome → logo bends into the Earth → one spin → Earth sets to the horizon
+       → the statement rises above it → the Earth comes back up (all one pinned scene) -->
+  <section class="intro" aria-label="Welcome">
+    <div class="intro__pin">
+      <div class="welcome">
+        <span class="welcome__pre">Welcome to</span>
+        <h1 class="welcome__name"><img src="assets/logo-1000.webp" srcset="assets/logo-1000.webp 1000w, assets/logo-2000.webp 1996w" sizes="(max-width: 760px) 90vw, min(78vw, 1000px)" alt="Subhasri" width="1996" height="407" draggable="false" fetchpriority="high"></h1>
+      </div>
+      <div class="statement">
+        <span class="eyebrow">Subhasri Pigments</span>
+        <p class="statement__text" data-words>House of premium quality <em>pigments.</em></p>
+        <p class="statement__sub">Copper phthalocyanine blues and greens for ink, paint and plastics, made in Ankleshwar, Gujarat.</p>
+      </div>
+      <div class="intro__hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </div>
+  </section>
+
+  <!-- 3 · the oceans pour out as blue pigment -->
+  <section class="pig pig--blue" id="blue" aria-labelledby="blue-title">
+    <div class="pig__pin">
+      <div class="pig__text">
+        <span class="eyebrow">01 · Phthalocyanine blues</span>
+        <h2 id="blue-title">Blue pigments</h2>
+        <p>Beta-form copper phthalocyanine blues with a clean, green shade, for aqueous and solvent inks, paints, plastic fibre and masterbatch.</p>
+        <ul class="pig__list">
+          <li><span>Pigment Blue 15:3</span><span>Green-shade blue</span></li>
+          <li><span>Pigment Blue 15:4</span><span>NC grade, excellent flow</span></li>
+          <li><span>CPC crude</span><span>Copper phthalocyanine</span></li>
+          <li><span>Activated crude</span><span>For publication inks</span></li>
+        </ul>
+      </div>
+      <div class="pig__slot" data-pile="blue" aria-hidden="true"><div class="pig__earth"></div></div>
+    </div>
+  </section>
+
+  <!-- 4 · the land pours out as green pigment -->
+  <section class="pig pig--green" id="green" aria-labelledby="green-title">
+    <div class="pig__pin">
+      <div class="pig__slot" data-pile="green" aria-hidden="true"><div class="pig__earth"></div></div>
+      <div class="pig__text">
+        <span class="eyebrow">02 · Phthalocyanine greens</span>
+        <h2 id="green-title">Green pigments</h2>
+        <p>Chlorinated and brominated phthalocyanine greens: brilliant, clean shades with excellent fastness, among the most stable organic pigments.</p>
+        <ul class="pig__list">
+          <li><span>Pigment Green 7</span><span>Brilliant, clean green</span></li>
+          <li><span>Pigment Green 36</span><span>Bright yellowish green</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · the range -->
+  <section class="range" id="range" aria-labelledby="range-title">
+    <div class="wrap">
+      <div class="range__bar">
+        <div>
+          <span class="eyebrow">The range</span>
+          <h2 id="range-title">Seven products, one chemistry.</h2>
+        </div>
+        <div class="range__nav">
+          <span class="range__count" data-count aria-live="polite">04 / 07</span>
+          <button class="round" type="button" data-prev aria-label="Previous product"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <button class="round" type="button" data-next aria-label="Next product"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="range__stage">
+      <ul class="range__track" data-track>
+        <li class="pcard" style="--tone:#3d6ce0">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/pb15.webp" alt="Pigment Blue 15:3 and 15:4 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment Blue<br>15:3 &amp; 15:4</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">C.I. 74160</span>
+              <h3>Pigment Blue 15:3 &amp; 15:4</h3>
+              <p>Beta-form copper phthalocyanine blue with a greener shade. 15:4 is the NC grade, with excellent flow and thixotropy for nitrocellulose, polyamide and polyurethane inks.</p>
+              <ul class="chips"><li>Aqueous ink</li><li>Solvent ink</li><li>Paint</li><li>Fibre</li><li>Masterbatch</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Blue 15:3 / 15:4">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#15806a">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/pg7.webp" alt="Pigment Green 7 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment<br>Green 7</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">C.I. 74260</span>
+              <h3>Pigment Green 7</h3>
+              <p>The chlorinated form of phthalocyanine blue. An extremely clean, brilliant green with very good fastness, one of the most stable organic pigments.</p>
+              <ul class="chips"><li>Paint</li><li>Ink</li><li>Masterbatch</li><li>Fibre</li><li>Rubber</li><li>Textile</li><li>Paper</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Green 7">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#2ea05a">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/pg36.webp" alt="Pigment Green 36 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment<br>Green 36</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">C.I. 74265</span>
+              <h3>Pigment Green 36</h3>
+              <p>Partially chlorinated and brominated phthalocyanine. A very bright, yellowish green with excellent contrast, mainly for coatings and plastics.</p>
+              <ul class="chips"><li>Coatings</li><li>Plastics</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Green 36">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#2c3fb8" data-start>
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/cpc.webp" alt="Copper phthalocyanine crude powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Copper Phthalocyanine<br>Crude (CPC)</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">Intermediate</span>
+              <h3>Copper Phthalocyanine Crude</h3>
+              <p>Made by reacting phthalic anhydride, urea and copper salts with an ammonium molybdate catalyst in a high-boiling solvent. The intermediate for dyes and pigments.</p>
+              <ul class="chips"><li>Dyes</li><li>Pigments</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="CPC / activated crude">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#5a3fc8">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/activated.webp" alt="Activated crude powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Activated<br>Crude</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">Ball-milled crude</span>
+              <h3>Activated Crude</h3>
+              <p>Ball-milled crude blue used as a raw material for publication inks, with higher strength than crude blue and additional properties.</p>
+              <ul class="chips"><li>Publication ink</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="CPC / activated crude">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#a89c80">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/as.webp" alt="Ammonium sulphate powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Ammonium<br>Sulphate</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">(NH₄)₂SO₄ · 21% N · 24% S</span>
+              <h3>Ammonium Sulphate</h3>
+              <p>An inorganic salt used mainly as a soil fertiliser, and also as a laboratory chemical and food additive.</p>
+              <ul class="chips"><li>Fertiliser</li><li>Laboratory</li><li>Food additive</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Ammonium / copper sulphate">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#25a6cf">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/cs.webp" alt="Copper sulphate powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Copper<br>Sulphate</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">Powder · 24–25% copper</span>
+              <h3>Copper Sulphate</h3>
+              <p>Copper sulphate powder for agricultural fertiliser and industrial uses such as electroplating and poultry feed.</p>
+              <ul class="chips"><li>Agriculture</li><li>Electroplating</li><li>Poultry feed</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Ammonium / copper sulphate">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <p class="range__hint">Hover a card to flip it · drag or use the arrows to browse</p>
+  </section>
+
+  <!-- 6 · applications -->
+  <section class="uses uses--dark" id="applications" aria-labelledby="uses-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="eyebrow">Pigments for</span>
+        <h2 id="uses-title">Where our colour goes.</h2>
+      </header>
+      <div class="uses__grid">
+        <article class="use reveal" style="--mass:#0a2a6e; --tone:#2a68d6"><div class="use__band" aria-hidden="true"></div><span class="use__n">01</span><h3>Ink making</h3><p>Aqueous, solvent and publication inks, with clean shades and the strength printers count on.</p><span class="use__used">PB 15:3 · PB 15:4 · Activated crude · PG 7</span></article>
+        <article class="use reveal" style="--mass:#05472a; --tone:#17a05f"><div class="use__band" aria-hidden="true"></div><span class="use__n">02</span><h3>Plastic industry</h3><p>Masterbatch and fibre-grade colour that holds up to processing heat.</p><span class="use__used">PB 15:3 · PG 7 · PG 36</span></article>
+        <article class="use reveal" style="--mass:#0f4a52; --tone:#1f8f8a"><div class="use__band" aria-hidden="true"></div><span class="use__n">03</span><h3>Paint industry</h3><p>Decorative paints and industrial coatings, from deep blues to bright yellowish greens.</p><span class="use__used">PB 15:3 · PB 15:4 · PG 7 · PG 36</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · certifications: a pinned 3D deck, dealt by scroll -->
+  <section class="certs" id="certifications" aria-labelledby="certs-title">
+    <div class="certs__pin">
+      <div class="wrap certs__layout">
+        <div class="certs__info">
+          <span class="eyebrow">Policy &amp; certification</span>
+          <h2 id="certs-title">Certified, audited, <span class="grad">recognised.</span></h2>
+
+          <div class="certs__detail" aria-live="polite">
+            <article class="cdet is-active">
+              <span class="cdet__tag">Quality · Environment</span>
+              <h3>ISO 9001:2015 &amp; ISO 14001:2015</h3>
+              <p>Manufacture and dispatch of copper phthalocyanine green and blue pigments, audited and certified by Bureau Veritas. Certified since 2006.</p>
+              <div class="cdet__meta"><span>Bureau Veritas</span><span>No. IND.24.1173/IM/U</span><span>Valid to 29 Jun 2027</span></div>
+            </article>
+            <article class="cdet">
+              <span class="cdet__tag">Government of India</span>
+              <h3>Three Star Export House</h3>
+              <p>Recognised by the Directorate General of Foreign Trade, Ministry of Commerce &amp; Industry, under the Foreign Trade Policy 2023.</p>
+              <div class="cdet__meta"><span>DGFT</span><span>Valid 3 Oct 2023 – 31 Mar 2028</span></div>
+            </article>
+            <article class="cdet">
+              <span class="cdet__tag">Sustainability</span>
+              <h3>EcoVadis Bronze · Top 35%</h3>
+              <p>Rated among the top 35% of companies assessed by EcoVadis across environment, labour &amp; human rights, ethics and sustainable procurement.</p>
+              <div class="cdet__meta"><span>EcoVadis</span><span>Rated March 2025</span></div>
+            </article>
+            <article class="cdet">
+              <span class="cdet__tag">Sustainability</span>
+              <h3>EcoVadis Committed</h3>
+              <p>Recognised by EcoVadis for our commitment to measuring and improving how we manage sustainability.</p>
+              <div class="cdet__meta"><span>EcoVadis</span><span>Rated January 2024</span></div>
+            </article>
+          </div>
+
+          <button class="btn btn--primary certs__view" type="button" data-view-active>View certificate</button>
+
+          <ol class="certs__steps">
+            <li><button type="button" data-goto="0"><span>01</span>ISO 9001 &amp; 14001<i></i></button></li>
+            <li><button type="button" data-goto="1"><span>02</span>Export House<i></i></button></li>
+            <li><button type="button" data-goto="2"><span>03</span>EcoVadis 2025<i></i></button></li>
+            <li><button type="button" data-goto="3"><span>04</span>EcoVadis 2024<i></i></button></li>
+          </ol>
+        </div>
+
+        <div class="certs__stage">
+          <div class="seal" aria-hidden="true">
+            <svg class="seal__ring" viewBox="0 0 200 200">
+              <defs><path id="seal-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#seal-ring">CERTIFIED · AUDITED · RECOGNISED · SINCE 2006 · </textPath></text>
+            </svg>
+            <svg class="seal__core" viewBox="0 0 200 200">
+              <defs><linearGradient id="seal-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26409a"/><stop offset=".55" stop-color="#1d6b72"/><stop offset="1" stop-color="#15893f"/></linearGradient></defs>
+              <circle cx="100" cy="100" r="52" fill="url(#seal-grad)"/>
+              <circle cx="100" cy="100" r="44" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="2 4"/>
+              <path d="M78 101l14 14 30-31" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="deck" data-deck>
+            <button class="sheet" type="button" data-src="assets/certs/iso-9001-14001.jpg" data-title="ISO 9001:2015 &amp; ISO 14001:2015" data-meta="Bureau Veritas Certification · Certificate IND.24.1173/IM/U · Valid until 29 June 2027" aria-label="ISO 9001 and ISO 14001 certificate">
+              <span class="sheet__paper"><img src="assets/certs/iso-9001-14001-sm.webp" alt="" width="680" height="962" loading="lazy" decoding="async"></span>
+              <span class="sheet__foil"></span><span class="sheet__glare"></span>
+            </button>
+            <button class="sheet sheet--wide" type="button" data-src="assets/certs/export-house.jpg" data-title="Three Star Export House" data-meta="Directorate General of Foreign Trade, Government of India · Valid 3 Oct 2023 – 31 Mar 2028" aria-label="Three Star Export House certificate">
+              <span class="sheet__paper"><img src="assets/certs/export-house-sm.webp" alt="" width="760" height="544" loading="lazy" decoding="async"></span>
+              <span class="sheet__foil"></span><span class="sheet__glare"></span>
+            </button>
+            <button class="sheet sheet--badge" type="button" data-src="assets/certs/ecovadis-bronze-2025.webp" data-title="EcoVadis Bronze · Top 35%" data-meta="EcoVadis Sustainability Rating · March 2025" aria-label="EcoVadis Bronze rating, 2025">
+              <span class="sheet__paper"><img src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="640" height="638" loading="lazy" decoding="async"><b>EcoVadis · 2025</b></span>
+              <span class="sheet__foil"></span><span class="sheet__glare"></span>
+            </button>
+            <button class="sheet sheet--badge" type="button" data-src="assets/certs/ecovadis-committed-2024.webp" data-title="EcoVadis Committed" data-meta="EcoVadis Sustainability Rating · January 2024" aria-label="EcoVadis Committed rating, 2024">
+              <span class="sheet__paper"><img src="assets/certs/ecovadis-committed-2024.webp" alt="" width="580" height="584" loading="lazy" decoding="async"><b>EcoVadis · 2024</b></span>
+              <span class="sheet__foil"></span><span class="sheet__glare"></span>
+            </button>
+          </div>
+          <span class="spark" style="--x:8%;--y:18%;--d:0s"></span>
+          <span class="spark" style="--x:88%;--y:12%;--d:.6s"></span>
+          <span class="spark" style="--x:94%;--y:64%;--d:1.2s"></span>
+          <span class="spark" style="--x:4%;--y:72%;--d:1.8s"></span>
+          <span class="spark" style="--x:60%;--y:94%;--d:.9s"></span>
+          <span class="spark" style="--x:30%;--y:4%;--d:1.5s"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7b · the numbers, policies and awards -->
+  <section class="proof" aria-label="Certification at a glance">
+    <div class="wrap">
+      <div class="figures">
+        <div class="figure reveal"><b data-countup="2006">2006</b><span>ISO 9001 &amp; 14001 certified since</span></div>
+        <div class="figure reveal"><b data-countup="2027">2027</b><span>ISO certificate valid until</span></div>
+        <div class="figure reveal"><b data-countup="2028">2028</b><span>Three Star Export House until</span></div>
+        <div class="figure reveal"><b data-countup="35" data-prefix="Top " data-suffix="%">Top 35%</b><span>EcoVadis rating, 2025</span></div>
+      </div>
+      <div class="policies">
+        <button class="policy tilt reveal" type="button" data-cert data-src="assets/certs/quality-env-policy.jpg" data-title="Quality and Environmental Policy" data-meta="Subhasri Pigments Pvt Ltd · Ankleshwar">
+          <span class="policy__thumb"><img src="assets/certs/quality-env-policy-sm.webp" alt="" width="160" height="231" loading="lazy" decoding="async"></span>
+          <span><span class="cert__title">Quality &amp; Environmental Policy</span><span class="cert__text">Our commitment to better products, compliance and cleaner production.</span></span>
+          <span class="sheet__foil"></span>
+        </button>
+        <button class="policy tilt reveal" type="button" data-cert data-src="assets/certs/health-safety-policy.jpg" data-title="Health and Safety Policy" data-meta="Subhasri Pigments Pvt Ltd · GIDC, Ankleshwar">
+          <span class="policy__thumb"><img src="assets/certs/health-safety-policy-sm.webp" alt="" width="160" height="231" loading="lazy" decoding="async"></span>
+          <span><span class="cert__title">Health &amp; Safety Policy</span><span class="cert__text">Safe work for employees, contractors and visitors across our plants.</span></span>
+          <span class="sheet__foil"></span>
+        </button>
+        <div class="award tilt reveal"><span class="award__year">2018<br>–19</span><span><span class="cert__title">Chemexcil Award</span><span class="cert__text">Award of Excellency in Dyes &amp; Dye Intermediates</span></span><span class="sheet__foil"></span></div>
+        <div class="award tilt reveal"><span class="award__year">2016<br>–17</span><span><span class="cert__title">Export Award</span><span class="cert__text">Award of Excellency in Dyes &amp; Dye Intermediates</span></span><span class="sheet__foil"></span></div>
+      </div>
+    </div>
+
+    <dialog class="viewer" data-viewer aria-labelledby="viewer-title">
+      <div class="viewer__card">
+        <button class="viewer__close round" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="viewer__img"><img data-viewer-img alt=""></div>
+        <div class="viewer__info"><h3 id="viewer-title" data-viewer-title></h3><p data-viewer-meta></p></div>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- 8 · why subhasri -->
+  <section class="why" id="about" aria-labelledby="why-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="eyebrow">Why Subhasri</span>
+        <h2 id="why-title" class="why__quote">“We are what we repeatedly do. Quality is not an act, but a <em>habit</em>.”</h2>
+      </header>
+      <div class="pillars">
+        <div class="pillar reveal"><span class="pillar__n">01</span><h3>Lab &amp; R&amp;D</h3><p>Shade, strength and fastness are checked in our own laboratory, where new grades are developed.</p></div>
+        <div class="pillar reveal"><span class="pillar__n">02</span><h3>Our plants</h3><p>From crude copper phthalocyanine to finished pigment, made in our own plants at GIDC Ankleshwar.</p></div>
+        <div class="pillar reveal"><span class="pillar__n">03</span><h3>Certified systems</h3><p>Quality and environmental management certified to ISO 9001 and ISO 14001 since 2006.</p></div>
+        <div class="pillar reveal"><span class="pillar__n">04</span><h3>Export ready</h3><p>A Three Star Export House, packing and documenting for customers worldwide.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <canvas class="contact__ink" aria-hidden="true"></canvas>
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contact-title">Need a shade matched? <em>Talk to us.</em></h2>
+        <p>Tell us what you are colouring and the shade you are after. We will call you back.</p>
+        <dl class="contact__lines">
+          <div><dt>Email</dt><dd><a href="mailto:dhananjay.s@subhasripigments.com">dhananjay.s@subhasripigments.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+912646221780">+91 (2646) 22 1780</a></dd></div>
+          <div><dt>Works</dt><dd>Plot No. J-1201, 1202, 1211, 1213, 1208, 1209, 1209/A<br>GIDC Estate, Ankleshwar 393 002, Gujarat, India</dd></div>
+        </dl>
+      </div>
+      <form class="callback" data-callback novalidate>
+        <h3>Request a call back</h3>
+        <div class="field"><label for="cb-name">Name</label><input id="cb-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="cb-company">Company</label><input id="cb-company" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="cb-phone">Phone</label><input id="cb-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <fieldset class="field picks">
+          <legend>Interested in</legend>
+          <label><input type="checkbox" name="product" value="Pigment Blue 15:3 / 15:4"><span>PB 15:3 / 15:4</span></label>
+          <label><input type="checkbox" name="product" value="Pigment Green 7"><span>PG 7</span></label>
+          <label><input type="checkbox" name="product" value="Pigment Green 36"><span>PG 36</span></label>
+          <label><input type="checkbox" name="product" value="CPC / activated crude"><span>Crude</span></label>
+          <label><input type="checkbox" name="product" value="Ammonium / copper sulphate"><span>Sulphates</span></label>
+        </fieldset>
+        <div class="field"><label for="cb-msg">What are you colouring?</label><textarea id="cb-msg" name="message" rows="3"></textarea></div>
+        <button class="btn btn--primary" type="submit">Request a call back</button>
+        <p class="callback__note" data-callback-note>Sending opens your email app with this request filled in.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- site-footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <img class="footer__logo" src="assets/logo-1000.webp" srcset="assets/logo-1000.webp 1000w, assets/logo-2000.webp 1996w" sizes="min(440px, 76vw)" alt="Subhasri" width="1996" height="407" loading="lazy">
+      <p class="footer__tag">House of premium quality pigments</p>
+    </div>
+    <div class="footer__cols footer__cols--site">
+      <nav aria-label="Company"><h4>Company</h4><a href="company-profile.html">Company Profile</a><a href="about-us.html">About Us</a><a href="why-subhasri.html">Why Subhasri?</a><a href="our-plants.html">Our Plants</a><a href="lab-and-rd.html">Lab and R&amp;D</a><a href="policy-certification.html">Policy &amp; Certification</a></nav><nav aria-label="Customers"><h4>Customers</h4><a href="products.html">Products</a><a href="colour-guide.html">Colour Guide</a><a href="packaging.html">Packaging</a></nav><nav aria-label="Community"><h4>Community</h4><a href="news.html">News &amp; Events</a><a href="gallery.html">Gallery</a><a href="csr.html">CSR</a><a href="eemika.html">EeMiKa</a><a href="environment.html">Environment</a></nav><nav aria-label="Work with us"><h4>Work with us</h4><a href="contact-us.html">Contact Us</a><a href="careers.html">Careers</a><a href="supplier.html">Supplier</a></nav>
+      <div>
+        <h4>Get in touch</h4>
+        <a href="mailto:dhananjay.s@subhasripigments.com">dhananjay.s@subhasripigments.com</a>
+        <a href="tel:+912646221780">+91 (2646) 22 1780</a>
+        <span>GIDC Estate, Ankleshwar 393 002, Gujarat, India</span>
+        <span class="footer__certs">ISO 9001 · ISO 14001 · Three Star Export House · EcoVadis Bronze</span>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© <span data-year>2026</span> Subhasri Pigments Pvt Ltd</span>
+      <span>Earth imagery: <a href="https://visibleearth.nasa.gov/" rel="noopener">NASA Visible Earth</a></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<!-- /site-footer -->
+
+<script src="js/site.js?v=44"></script>
+<script src="js/nav.js?v=44"></script>
+<script src="js/ui.js?v=40"></script>
+<script src="js/story-snap.js?v=56"></script>
+<script src="js/callback.js?v=37"></script>
+<script src="js/ink.js?v=41"></script>
+<!-- js/pigment-globe.js bundled with Three.js and minified: run ./build.sh after editing it -->
+<script type="module" src="js/pigment-globe.min.js?v=39"></script>
+</body>
+</html>

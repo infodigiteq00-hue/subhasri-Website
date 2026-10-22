@@ -1,0 +1,1214 @@
+{
+"colour/ink": {
+"w": 552,
+"h": 407
+},
+"colour/paint": {
+"w": 573,
+"h": 425
+},
+"colour/plastic": {
+"w": 573,
+"h": 420
+},
+"common/colour-guide-1": {
+"w": 228,
+"h": 118,
+"tw": 228,
+"th": 118
+},
+"common/plant-1": {
+"w": 207,
+"h": 239,
+"tw": 207,
+"th": 239
+},
+"company/plant-team": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"csr/3rd-womens-conclave/00": {
+"w": 1200,
+"h": 1015,
+"tw": 720,
+"th": 609
+},
+"csr/3rd-womens-conclave/01": {
+"w": 1600,
+"h": 1353,
+"tw": 720,
+"th": 609
+},
+"csr/career-counselling/00": {
+"w": 1024,
+"h": 576,
+"tw": 720,
+"th": 405
+},
+"csr/career-counselling/01": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/career-counselling/02": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/csr-initiative-supporting-education-in-sengpur/00": {
+"w": 960,
+"h": 1280,
+"tw": 540,
+"th": 720
+},
+"csr/csr-initiative-supporting-education-in-sengpur/01": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"csr/csr-initiative-supporting-education-in-sengpur/02": {
+"w": 960,
+"h": 1280,
+"tw": 540,
+"th": 720
+},
+"csr/csr-initiative-supporting-education-in-sengpur/03": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"csr/csr-initiative-supporting-education-in-sengpur/04": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"csr/csr-initiative-supporting-education-in-sengpur/05": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"csr/debate-competition/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/international-womens-day-celebrations-empowering-women-through-awareness-and-unity/00": {
+"w": 1200,
+"h": 540,
+"tw": 720,
+"th": 324
+},
+"csr/international-womens-day-celebrations-empowering-women-through-awareness-and-unity/01": {
+"w": 1599,
+"h": 720,
+"tw": 720,
+"th": 324
+},
+"csr/international-womens-day-celebrations-empowering-women-through-awareness-and-unity/02": {
+"w": 1599,
+"h": 899,
+"tw": 720,
+"th": 405
+},
+"csr/international-womens-day-celebrations-empowering-women-through-awareness-and-unity/03": {
+"w": 930,
+"h": 1600,
+"tw": 418,
+"th": 720
+},
+"csr/international-womens-day-celebrations-empowering-women-through-awareness-and-unity/04": {
+"w": 960,
+"h": 1280,
+"tw": 540,
+"th": 720
+},
+"csr/international-womens-day-celebrations-empowering-women-through-awareness-and-unity/05": {
+"w": 960,
+"h": 1280,
+"tw": 540,
+"th": 720
+},
+"csr/isolation-ward/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/isolation-ward/01": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/isolation-ward/02": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/kite-distribution/00": {
+"w": 575,
+"h": 1280,
+"tw": 323,
+"th": 720
+},
+"csr/kite-distribution/01": {
+"w": 575,
+"h": 1280,
+"tw": 323,
+"th": 720
+},
+"csr/kite-distribution/02": {
+"w": 1200,
+"h": 1600,
+"tw": 540,
+"th": 720
+},
+"csr/library-lions-school/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/library-lions-school/01": {
+"w": 1040,
+"h": 488,
+"tw": 720,
+"th": 338
+},
+"csr/library-lions-school/02": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/planetarium-at-sanskardeep-school/00": {
+"w": 1200,
+"h": 795,
+"tw": 720,
+"th": 477
+},
+"csr/planetarium-at-sanskardeep-school/01": {
+"w": 1600,
+"h": 1060,
+"tw": 720,
+"th": 477
+},
+"csr/planetarium-at-sanskardeep-school/02": {
+"w": 1600,
+"h": 1060,
+"tw": 720,
+"th": 477
+},
+"csr/planetarium-at-sanskardeep-school/03": {
+"w": 960,
+"h": 1280,
+"tw": 540,
+"th": 720
+},
+"csr/planetarium-at-sanskardeep-school/04": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"csr/planetarium-at-sanskardeep-school/05": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"csr/rain-water-harvesting/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/ramkrishna-vivekanand-trust/00": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"csr/ramkrishna-vivekanand-trust/01": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"csr/reva-ranya-marathon/00": {
+"w": 960,
+"h": 936,
+"tw": 720,
+"th": 702
+},
+"csr/reva-ranya-marathon/01": {
+"w": 680,
+"h": 960,
+"tw": 510,
+"th": 720
+},
+"csr/reva-ranya-marathon/02": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"csr/reva-ranya-marathon/03": {
+"w": 1080,
+"h": 810,
+"tw": 720,
+"th": 540
+},
+"csr/reva-ranya-marathon/04": {
+"w": 960,
+"h": 1280,
+"tw": 540,
+"th": 720
+},
+"csr/seva-rural/00": {
+"w": 1200,
+"h": 1600,
+"tw": 540,
+"th": 720
+},
+"csr/seva-rural/01": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"csr/seva-rural/02": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"csr/seva-rural/03": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"csr/seva-rural/04": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"csr/seva-rural/05": {
+"w": 1200,
+"h": 1600,
+"tw": 540,
+"th": 720
+},
+"csr/smart-board-donation/00": {
+"w": 1200,
+"h": 676,
+"tw": 720,
+"th": 406
+},
+"csr/smart-board-donation/01": {
+"w": 1280,
+"h": 721,
+"tw": 720,
+"th": 406
+},
+"csr/smart-board-donation/02": {
+"w": 1280,
+"h": 721,
+"tw": 720,
+"th": 406
+},
+"csr/smart-board-donation/03": {
+"w": 721,
+"h": 1280,
+"tw": 406,
+"th": 720
+},
+"csr/uniform-distribution/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"csr/uniform-distribution/01": {
+"w": 718,
+"h": 1600,
+"tw": 323,
+"th": 720
+},
+"csr/uniform-distribution/02": {
+"w": 717,
+"h": 1600,
+"tw": 323,
+"th": 720
+},
+"csr/uniform-distribution/03": {
+"w": 720,
+"h": 825,
+"tw": 628,
+"th": 720
+},
+"environment/env": {
+"w": 300,
+"h": 200,
+"tw": 300,
+"th": 200
+},
+"gallery/54th-safety-week-celebration-2025/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/54th-safety-week-celebration-2025/01": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/54th-safety-week-celebration-2025/02": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/54th-safety-week-celebration-2025/03": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/54th-safety-week-celebration-2025/04": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/54th-safety-week-celebration-2025/05": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/54th-safety-week-celebration-2025/06": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/54th-safety-week-celebration-2025/07": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/55th-safety-week-celebration-2026/00": {
+"w": 1200,
+"h": 800,
+"tw": 720,
+"th": 480
+},
+"gallery/55th-safety-week-celebration-2026/01": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"gallery/55th-safety-week-celebration-2026/02": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"gallery/55th-safety-week-celebration-2026/03": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/55th-safety-week-celebration-2026/04": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/55th-safety-week-celebration-2026/05": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/55th-safety-week-celebration-2026/06": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/55th-safety-week-celebration-2026/07": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/79th-independence-day-celebration-2025/00": {
+"w": 1200,
+"h": 900,
+"tw": 720,
+"th": 540
+},
+"gallery/79th-independence-day-celebration-2025/01": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"gallery/79th-independence-day-celebration-2025/02": {
+"w": 574,
+"h": 1280,
+"tw": 323,
+"th": 720
+},
+"gallery/79th-independence-day-celebration-2025/03": {
+"w": 1156,
+"h": 520,
+"tw": 720,
+"th": 324
+},
+"gallery/celebrating-holi/00": {
+"w": 1200,
+"h": 1122,
+"tw": 720,
+"th": 673
+},
+"gallery/celebrating-holi/01": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/celebrating-holi/02": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/celebrating-holi/03": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/celebrating-holi/04": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/china-booth-2023/00": {
+"w": 1024,
+"h": 461,
+"tw": 720,
+"th": 324
+},
+"gallery/china-booth-2023/01": {
+"w": 461,
+"h": 1024,
+"tw": 324,
+"th": 720
+},
+"gallery/china-booth-2023/02": {
+"w": 461,
+"h": 1024,
+"tw": 324,
+"th": 720
+},
+"gallery/china-booth-2023/03": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/china-booth-2023/04": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/china-booth-2023/05": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/company-training/00": {
+"w": 1200,
+"h": 900,
+"tw": 720,
+"th": 540
+},
+"gallery/company-training/01": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/company-training/02": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/company-training/03": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/company-training/04": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/company-training/05": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/company-training/06": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/company-training/07": {
+"w": 1600,
+"h": 900,
+"tw": 720,
+"th": 405
+},
+"gallery/cricket-tournament/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/cricket-tournament/01": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/efficient-e-waste-disposal/00": {
+"w": 1040,
+"h": 780,
+"tw": 720,
+"th": 540
+},
+"gallery/efficient-e-waste-disposal/01": {
+"w": 780,
+"h": 1040,
+"tw": 540,
+"th": 720
+},
+"gallery/efficient-e-waste-disposal/02": {
+"w": 780,
+"h": 1040,
+"tw": 540,
+"th": 720
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/00": {
+"w": 1200,
+"h": 800,
+"tw": 720,
+"th": 480
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/01": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/02": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/03": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/04": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/05": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/06": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/ganesh-chaturthi-celebration-2026-2/07": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganesh-chaturthi-celebration-2026/00": {
+"w": 899,
+"h": 1599,
+"tw": 405,
+"th": 720
+},
+"gallery/ganesh-chaturthi-celebration-2026/01": {
+"w": 1599,
+"h": 899,
+"tw": 720,
+"th": 405
+},
+"gallery/ganesh-chaturthi-celebration-2026/02": {
+"w": 1599,
+"h": 899,
+"tw": 720,
+"th": 405
+},
+"gallery/ganesh-chaturthi-celebration-2026/03": {
+"w": 899,
+"h": 1599,
+"tw": 405,
+"th": 720
+},
+"gallery/ganesh-chaturthi-celebration-2026/04": {
+"w": 1599,
+"h": 899,
+"tw": 720,
+"th": 405
+},
+"gallery/ganeshji-pooja-celebration/00": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"gallery/ganeshji-pooja-celebration/01": {
+"w": 720,
+"h": 1280,
+"tw": 405,
+"th": 720
+},
+"gallery/ganeshji-pooja-celebration/02": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/ganeshji-pooja-celebration/03": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganeshji-pooja-celebration/04": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganeshji-pooja-celebration/05": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"gallery/ganeshji-pooja-celebration/06": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/ganeshji-pooja-celebration/07": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/marathon-participation/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/marathon-participation/01": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"gallery/marathon-participation/02": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"gallery/marathon-participation/03": {
+"w": 960,
+"h": 1280,
+"tw": 540,
+"th": 720
+},
+"gallery/marathon-participation/04": {
+"w": 1280,
+"h": 960,
+"tw": 720,
+"th": 540
+},
+"gallery/marathon-participation/05": {
+"w": 720,
+"h": 1280,
+"tw": 405,
+"th": 720
+},
+"gallery/safety-week-pictures/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-pictures/01": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-pictures/02": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-pictures/03": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-pictures/04": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-pictures/05": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-pictures/06": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/safety-week-pictures/07": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/safety-week-poster-competition/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-poster-competition/01": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-poster-competition/02": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-poster-competition/03": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-poster-competition/04": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-poster-competition/05": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-poster-competition/06": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/safety-week-poster-competition/07": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/stp-inauguration/00": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"gallery/stp-inauguration/01": {
+"w": 1280,
+"h": 575,
+"tw": 720,
+"th": 323
+},
+"gallery/stp-inauguration/02": {
+"w": 1280,
+"h": 575,
+"tw": 720,
+"th": 323
+},
+"gallery/stp-inauguration/03": {
+"w": 1280,
+"h": 575,
+"tw": 720,
+"th": 323
+},
+"gallery/stp-inauguration/04": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"gallery/stp-inauguration/05": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"gallery/stp-inauguration/06": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"gallery/stp-inauguration/07": {
+"w": 1156,
+"h": 521,
+"tw": 720,
+"th": 324
+},
+"gallery/world-environment-day-2025/00": {
+"w": 1600,
+"h": 1066,
+"tw": 720,
+"th": 480
+},
+"gallery/world-environment-day-2025/01": {
+"w": 1066,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2025/02": {
+"w": 1066,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2025/03": {
+"w": 1600,
+"h": 1066,
+"tw": 720,
+"th": 480
+},
+"gallery/world-environment-day-2025/04": {
+"w": 1600,
+"h": 1066,
+"tw": 720,
+"th": 480
+},
+"gallery/world-environment-day-2025/05": {
+"w": 1600,
+"h": 1066,
+"tw": 720,
+"th": 480
+},
+"gallery/world-environment-day-2025/06": {
+"w": 1600,
+"h": 1066,
+"tw": 720,
+"th": 480
+},
+"gallery/world-environment-day-2025/07": {
+"w": 1066,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2026/00": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2026/01": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2026/02": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2026/03": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2026/04": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2026/05": {
+"w": 1067,
+"h": 1600,
+"tw": 480,
+"th": 720
+},
+"gallery/world-environment-day-2026/06": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/world-environment-day-2026/07": {
+"w": 1600,
+"h": 1067,
+"tw": 720,
+"th": 480
+},
+"gallery/world-environment-day/00": {
+"w": 1080,
+"h": 1080,
+"tw": 720,
+"th": 720
+},
+"gallery/world-environment-day/01": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/world-environment-day/02": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/world-environment-day/03": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/world-environment-day/04": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/world-environment-day/05": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/world-environment-day/06": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"gallery/world-environment-day/07": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"news/Career-counselling-2": {
+"w": 1024,
+"h": 576,
+"tw": 720,
+"th": 405
+},
+"news/Career-counselling-Shravan-Vidyalaya": {
+"w": 1024,
+"h": 611,
+"tw": 720,
+"th": 430
+},
+"news/China-booth-2": {
+"w": 1024,
+"h": 461,
+"tw": 720,
+"th": 324
+},
+"news/China-booth-3": {
+"w": 461,
+"h": 1024,
+"tw": 324,
+"th": 720
+},
+"news/Debate-Comp": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"news/E-Library": {
+"w": 888,
+"h": 960,
+"tw": 666,
+"th": 720
+},
+"news/Isolation-Ward": {
+"w": 1024,
+"h": 768,
+"tw": 720,
+"th": 540
+},
+"news/Isolation-ward-2": {
+"w": 1024,
+"h": 768,
+"tw": 720,
+"th": 540
+},
+"news/Isolation-ward-3": {
+"w": 1040,
+"h": 780,
+"tw": 720,
+"th": 540
+},
+"news/LibraryLions-School": {
+"w": 1040,
+"h": 488,
+"tw": 720,
+"th": 338
+},
+"news/Marathon-Participation": {
+"w": 1280,
+"h": 963,
+"tw": 720,
+"th": 542
+},
+"news/Rain-water-harvesting-Borbhata-Village": {
+"w": 1040,
+"h": 780,
+"tw": 720,
+"th": 540
+},
+"news/Uniform-Distribution": {
+"w": 1280,
+"h": 721,
+"tw": 720,
+"th": 406
+},
+"news/career-counselling-3": {
+"w": 576,
+"h": 1024,
+"tw": 405,
+"th": 720
+},
+"news/criket-tournament": {
+"w": 1040,
+"h": 780,
+"tw": 720,
+"th": 540
+},
+"packaging/pack-1": {
+"w": 768,
+"h": 497,
+"tw": 720,
+"th": 466
+},
+"packaging/pack-2": {
+"w": 768,
+"h": 497,
+"tw": 720,
+"th": 466
+},
+"packaging/pack-3": {
+"w": 768,
+"h": 497,
+"tw": 720,
+"th": 466
+},
+"plants/plant": {
+"w": 825,
+"h": 500,
+"tw": 720,
+"th": 436
+},
+"supplier/vendor-1": {
+"w": 840,
+"h": 400,
+"tw": 720,
+"th": 343
+},
+"supplier/vendor-2": {
+"w": 840,
+"h": 400,
+"tw": 720,
+"th": 343
+},
+"why/why": {
+"w": 475,
+"h": 317,
+"tw": 475,
+"th": 317
+}
+}

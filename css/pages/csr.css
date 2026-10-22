@@ -1,0 +1,50 @@
+/* CSR: impact figures, then stories laid out like a magazine, alternating sides */
+.cs-hero { padding: 130px 0 clamp(50px, 7vw, 90px); background: radial-gradient(60% 60% at 90% 10%, rgba(21, 137, 63, .1), transparent 70%), #fff; }
+.cs-hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(30px, 6vw, 90px); align-items: end; }
+.cs-hero__copy { display: grid; gap: 22px; }
+.cs-impact { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.impact { display: grid; gap: 8px; align-content: end; padding: 22px; border-radius: 22px; background: var(--bg-soft); min-height: 150px; }
+.impact b { font-size: clamp(40px, 4.4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.impact span { font-size: 13.5px; color: var(--muted); }
+.impact--big { grid-column: 1 / -1; background: linear-gradient(135deg, #0b6b43, #0f8a52); color: #fff; min-height: 170px; }
+.impact--big span { color: rgba(255, 255, 255, .8); font-size: 15px; }
+
+.cs-body { padding: 30px 0 clamp(60px, 8vw, 110px); }
+.cs-filter { position: sticky; top: 74px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0; margin-bottom: 30px; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); }
+.cs-filter .chip { cursor: pointer; }
+.cs-filter .chip small { font-size: 11px; color: var(--muted); }
+.cs-filter .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cs-filter .chip[aria-pressed="true"] small { color: rgba(255, 255, 255, .7); }
+
+.stories { display: grid; gap: clamp(40px, 6vw, 90px); }
+.story { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 70px); align-items: center; }
+.story[hidden] { display: none; }
+.story.is-flip .story__media { order: 2; }
+.story__media { position: relative; display: block; padding: 0; border: 0; border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 3; cursor: zoom-in; background: var(--bg-soft); transform: translateY(var(--py, 0)); }
+.story__media img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s var(--ease); }
+.story.is-seen .story__media img { transform: scale(1); }
+.story__media span { position: absolute; left: 16px; bottom: 16px; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .92); font-size: 12.5px; font-weight: 500; color: var(--ink); }
+.story__body { display: grid; gap: 14px; }
+.story__meta { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.story__tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: #e6f5ec; color: #0b6b43; font-weight: 500; }
+.story[data-focus="women"] .story__tag { background: #f6e9f6; color: #8a2f86; }
+.story[data-focus="health"] .story__tag { background: #fde9e7; color: #b23a2e; }
+.story[data-focus="water"] .story__tag { background: #e3f1fb; color: #1f6aa5; }
+.story[data-focus="community"] .story__tag { background: #fdf3dd; color: #8a5a00; }
+.story h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
+.story__text { display: grid; gap: 12px; color: var(--ink-2); font-size: 15.5px; }
+.story__quiet { color: var(--muted); }
+
+.cs-eemika { display: block; text-decoration: none; color: #fff; background: linear-gradient(120deg, #26409a, #1d6b72 55%, #15893f); overflow: hidden; }
+.cs-eemika__grid { position: relative; display: flex; align-items: center; gap: 30px; padding-top: clamp(40px, 6vw, 70px); padding-bottom: clamp(40px, 6vw, 70px); }
+.cs-eemika__mark { font-size: clamp(60px, 10vw, 150px); font-weight: 600; letter-spacing: -.05em; line-height: .8; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .6); transition: color .5s; }
+.cs-eemika:hover .cs-eemika__mark { color: rgba(255, 255, 255, .15); }
+.cs-eemika small { display: block; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255, 255, 255, .7); margin-bottom: 8px; }
+.cs-eemika strong { font-weight: 500; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.2; }
+
+@media (max-width: 900px) {
+  .cs-hero__grid, .story { grid-template-columns: 1fr; }
+  .story.is-flip .story__media { order: 0; }
+  .cs-eemika__grid { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .story__media img { transform: none; transition: none; } }
