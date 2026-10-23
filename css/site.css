@@ -364,3 +364,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .page-progress__label b { font-weight: 500; }
 .page-progress__label em { font-style: normal; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .page-progress__label { display: none; } }
+
+/* the track sits in front of the side cards in 3D; let clicks pass through it to them */
+.range__track { pointer-events: none; }
+.range__track .pcard { pointer-events: auto; }
