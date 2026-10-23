@@ -368,3 +368,4 @@ main, .site-footer { position: relative; z-index: 1; }
 /* the track sits in front of the side cards in 3D; let clicks pass through it to them */
 .range__track { pointer-events: none; }
 .range__track .pcard { pointer-events: auto; }
+.page-progress__label b { display: none; }   /* percentage only */
