@@ -18,7 +18,8 @@
     targets.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  // a thin progress line on the right edge: how far down the page you are
+  // a thin progress line on the right edge: how far down the page you are (home page only)
+  if (document.querySelector('.intro')) (function () {
   var bar = document.createElement('div');
   bar.className = 'page-progress';
   bar.setAttribute('aria-hidden', 'true');
@@ -49,6 +50,7 @@
   window.addEventListener('resize', progress);
   window.addEventListener('load', progress);
   progress();
+  })();
 
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
