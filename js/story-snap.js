@@ -8,7 +8,8 @@
      2  "House of premium quality pigments"
      3  the blue pigments section, oceans poured into the heap
      4  the green pigments section, land poured into the heap
-   Past the last scene, the page scrolls normally. Scrolling up steps back.
+   Past the last scene, the page scrolls normally. Scrolling up is always
+   the browser's own free scroll: no snapping and no waiting.
 
    The first scene plays in two parts, so each gets its own time: the logo
    bends into the Earth, then the Earth turns once at an even, unhurried pace.
@@ -76,13 +77,8 @@
   // the scene to go to from here, or null to let the page scroll normally
   function target(dir) {
     var s = stops(), y = window.scrollY, last = s[s.length - 1];
-    if (dir > 0) {
-      if (y >= last - 2) return null;
-      for (var i = 0; i < s.length; i++) if (s[i] > y + 2) return { y: s[i], i: i };
-    } else {
-      if (y > last + 2 || y <= 2) return null;
-      for (var j = s.length - 1; j >= 0; j--) if (s[j] < y - 2) return { y: s[j], i: j };
-    }
+    if (dir < 0 || y >= last - 2) return null;   // up: free scrolling
+    for (var i = 0; i < s.length; i++) if (s[i] > y + 2) return { y: s[i], i: i };
     return null;
   }
   // glide to the next scene in this direction; true if there was one
@@ -97,7 +93,8 @@
     }
     return true;
   }
-  var queue = function (dir) { if (!queued) queued = dir; };
+  var queue = function (dir) { if (dir > 0 && !queued) queued = dir; };
+  function stop() { cancelAnimationFrame(raf); animating = false; queued = 0; readyAt = 0; }
   var busyTarget = function (e) { return e.target.closest && e.target.closest('.mnav, .lb, dialog[open], .nav__panel'); };
 
   /* ── wheel and trackpad ── */
@@ -107,6 +104,7 @@
     if (!dir) return;
     var fresh = now - lastWheel > QUIET || dir !== wheelDir;   // a new gesture, not momentum
     lastWheel = now; wheelDir = dir;
+    if (animating && dir < 0) { stop(); return; }
     if (animating) { e.preventDefault(); if (fresh) queue(dir); return; }
     if (!target(dir)) return;   // normal scrolling here
     e.preventDefault();
@@ -125,6 +123,7 @@
     if (!tHeld) return;
     var dy = ty - e.touches[0].clientY, dx = tx - e.touches[0].clientX;
     if (!tDir && Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx)) tDir = dy > 0 ? 1 : -1;
+    if (animating && tDir < 0) stop();
     if (animating || (tDir && target(tDir))) e.preventDefault();   // the story moves the page, not the finger
   }, { passive: false });
   window.addEventListener('touchend', function (e) {
@@ -144,7 +143,9 @@
     if (el && (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName) || el.isContentEditable)) return;
     if (document.querySelector('.mnav:not([hidden]), .lb.is-open, dialog[open]')) return;
     var dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
-    if (!dir || (!target(dir) && !animating)) return;
+    if (!dir) return;
+    if (animating && dir < 0) { stop(); return; }
+    if (!target(dir) && !animating) return;
     e.preventDefault();
     if (e.repeat) return;
     if (animating || performance.now() < readyAt) return queue(dir);

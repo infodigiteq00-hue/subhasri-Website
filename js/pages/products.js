@@ -21,6 +21,37 @@
     var a = links[i], ol = a.parentNode.parentNode;
     if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: a.offsetLeft - 20, behavior: SP.reduced ? 'auto' : 'smooth' });
   }
+  // clicking a product in the index glides to it, rather than jumping
+  var glideRaf = 0;
+  function glideTo(el) {
+    var head = window.innerWidth <= 1000 ? 74 + root.querySelector('.pr-index').offsetHeight : 90;
+    var from = window.scrollY, to = Math.max(0, Math.round(el.getBoundingClientRect().top + from - head));
+    if (SP.reduced) return window.scrollTo(0, to);
+    var dist = to - from, dur = Math.min(1100, 450 + Math.abs(dist) / window.innerHeight * 180), t0 = null;
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    cancelAnimationFrame(glideRaf);
+    var step = function (now) {
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / dur);
+      window.scrollTo({ top: Math.round(from + dist * ease(t)), behavior: 'instant' });
+      if (t < 1) glideRaf = requestAnimationFrame(step);
+    };
+    glideRaf = requestAnimationFrame(step);
+  }
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('href'));
+      setActive(i);
+      glideTo(prods[i]);
+    });
+  });
+  // arriving with #pg7 (or similar) in the address glides there too
+  if (location.hash) {
+    var start = root.querySelector(location.hash.replace(/[^#\w-]/g, ''));
+    if (start && start.classList.contains('prod')) { window.scrollTo(0, 0); setTimeout(function () { glideTo(start); }, 300); }
+  }
+
   var ticking = false;
   function update() {
     ticking = false;

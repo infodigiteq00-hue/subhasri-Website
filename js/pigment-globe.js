@@ -500,16 +500,18 @@ async function init() {
     earth.position.copy(E);
     earth.scale.setScalar(radius);
 
-    // pours play forward only: scrolling back up leaves the heaps formed and no globe;
-    // the story starts over only back at the top, before the Earth has grown
-    if (target.intro < 0.2) { latchW = latchL = pourW = pourL = 0; }
+    // pours play forward and stay poured while the heaps are on screen or above;
+    // scrolling back up past the blue section, the pigment flows back into the Earth
+    // (gently, a rewind), so the earlier scenes show the whole globe again
+    if (target.blueIn < 0.4) { latchW = latchL = 0; }
     else {
       latchW = Math.max(latchW, ease(seg(target.blue, 0.04, 0.8)));
       latchL = Math.max(latchL, ease(seg(target.green, 0.04, 0.8)));
     }
-    pourW = mix(pourW, latchW, k); pourL = mix(pourL, latchL, k);
-    if (Math.abs(pourW - latchW) < 1e-4) pourW = latchW;
-    if (Math.abs(pourL - latchL) < 1e-4) pourL = latchL;
+    const kBack = reduced ? 1 : 1 - Math.exp(-dt / 0.35);
+    pourW = mix(pourW, latchW, latchW < pourW ? kBack : k); pourL = mix(pourL, latchL, latchL < pourL ? kBack : k);
+    if (Math.abs(pourW - latchW) < (latchW ? 1e-4 : 0.04)) pourW = latchW;   // the last stray grains of a rewind land at once
+    if (Math.abs(pourL - latchL) < (latchL ? 1e-4 : 0.04)) pourL = latchL;
     U.uWater.value = pourW; U.uLand.value = pourL;
     setStyle(blue, '--heap', pourW.toFixed(3));
     setStyle(green, '--heap', pourL.toFixed(3));

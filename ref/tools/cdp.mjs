@@ -5,10 +5,12 @@ import { writeFileSync, rmSync, mkdirSync } from 'node:fs';
 const [url, w, h, stepsArg] = process.argv.slice(2);
 const out = (process.env.OUT || '/tmp/claude-1000/-home-kali-Digiteq-regular-chats/5d5eb30c-0330-4b00-9371-deead0eb9d24/scratchpad') + '/';
 mkdirSync(out, { recursive: true });
-const prof = out + 'chr2';
+// a port of its own, so runs from parallel sessions never drive each other's browser
+const PORT = 20000 + Math.floor(Math.random() * 20000);
+const prof = out + 'chr2-' + PORT;
 rmSync(prof, { recursive: true, force: true });
 const chrome = spawn('chromium', ['--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run',
-  `--user-data-dir=${prof}`, '--remote-debugging-port=9334', `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore', detached: true });
+  `--user-data-dir=${prof}`, `--remote-debugging-port=${PORT}`, `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore', detached: true });
 // the browser runs in its own process group; take the whole group down however the script ends
 import { spawnSync } from 'node:child_process';
 // Chromium's helpers can leave the process group, so also sweep anything still using this profile
@@ -20,7 +22,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws;
 for (let i = 0; i < 40 && !ws; i++) {
   try {
-    const page = (await (await fetch('http://127.0.0.1:9334/json')).json()).find(t => t.type === 'page');
+    const page = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find(t => t.type === 'page');
     if (page) ws = new WebSocket(page.webSocketDebuggerUrl);
   } catch {}
   if (!ws) await sleep(250);
