@@ -75,3 +75,4 @@ python3 build-pages.py
 
 ## Sources
 Earth imagery: NASA Visible Earth, Blue Marble (public domain; credited in the footer). Product photos, certificates, product copy, contact details and the works address come from subhasripigments.com and the certificates themselves. The pillar texts under "Why Subhasri" on the home page and the application cards were written for this site, as were the short headings on the inner pages (their text is kept, lightly tidied): review them before going live.
+# subhasri-Website
