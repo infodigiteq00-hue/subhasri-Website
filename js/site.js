@@ -22,13 +22,28 @@
   var bar = document.createElement('div');
   bar.className = 'page-progress';
   bar.setAttribute('aria-hidden', 'true');
-  bar.innerHTML = '<i></i>';
+  bar.innerHTML = '<i></i><span class="page-progress__label"><b></b><em></em></span>';
   document.body.appendChild(bar);
   var fill = bar.firstChild, pTick = false;
+  var label = bar.querySelector('.page-progress__label'), lName = label.querySelector('b'), lPct = label.querySelector('em');
+  // each section's name: its data-progress, else its label or heading, kept short
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section, main > div > section')).map(function (sec) {
+    var name = sec.dataset.progress || sec.getAttribute('aria-label') || '';
+    if (!name) { var h = sec.getAttribute('aria-labelledby') && document.getElementById(sec.getAttribute('aria-labelledby')); h = h || sec.querySelector('h1, h2'); name = h ? h.textContent : ''; }
+    name = name.replace(/\s+/g, ' ').replace(/[.?!]+$/, '').trim();
+    if (name.length > 24) name = name.slice(0, 22).replace(/\s+\S*$/, '') + '…';
+    return { el: sec, name: name };
+  }).filter(function (s) { return s.name; });
   function progress() {
     pTick = false;
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    fill.style.transform = 'scaleY(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0).toFixed(4) + ')';
+    var k = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.transform = 'scaleY(' + k.toFixed(4) + ')';
+    label.style.top = (k * 100).toFixed(2) + '%';
+    var mid = window.innerHeight * 0.5, now = sections.length ? sections[0].name : '';
+    sections.forEach(function (s) { if (s.el.getBoundingClientRect().top <= mid) now = s.name; });
+    if (lName.textContent !== now) lName.textContent = now;
+    lPct.textContent = Math.round(k * 100) + '%';
   }
   window.addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(progress); } }, { passive: true });
   window.addEventListener('resize', progress);

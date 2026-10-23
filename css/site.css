@@ -357,3 +357,10 @@ main, .site-footer { position: relative; z-index: 1; }
 .page-progress { position: fixed; right: 14px; top: 50%; z-index: 15; width: 2px; height: min(220px, 34vh); margin-top: calc(min(220px, 34vh) / -2); border-radius: 2px; background: rgba(128, 136, 150, .28); overflow: hidden; pointer-events: none; }
 .page-progress i { display: block; width: 100%; height: 100%; background: #2a4fd1; transform-origin: 50% 0; transform: scaleY(0); }
 @media (max-width: 760px) { .page-progress { right: 6px; height: 120px; margin-top: -60px; } }
+.page-progress { overflow: visible; }
+.page-progress i { border-radius: 2px; }
+/* the text beside the line: where you are, and how far down the page */
+.page-progress__label { position: absolute; right: 14px; top: 0; transform: translateY(-50%); display: flex; align-items: baseline; gap: 8px; white-space: nowrap; font: 500 11px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: #8c8c8c; mix-blend-mode: difference; }
+.page-progress__label b { font-weight: 500; }
+.page-progress__label em { font-style: normal; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .page-progress__label { display: none; } }

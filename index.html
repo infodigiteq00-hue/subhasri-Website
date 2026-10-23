@@ -10,7 +10,7 @@
 <!-- fonts load without holding up the first paint -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=57">
+<link rel="stylesheet" href="css/site.css?v=60">
 <link rel="stylesheet" href="css/pages.css?v=44">
 <link rel="icon" href="assets/favicon.png">
 <!-- the globe's textures start downloading with the page, not after the script -->
@@ -39,7 +39,7 @@
 <main id="top">
   <!-- 1 · welcome → logo bends into the Earth → one spin → Earth sets to the horizon
        → the statement rises above it → the Earth comes back up (all one pinned scene) -->
-  <section class="intro" aria-label="Welcome">
+  <section data-progress="Welcome" class="intro" aria-label="Welcome">
     <div class="intro__pin">
       <div class="welcome">
         <span class="welcome__pre">Welcome to</span>
@@ -55,7 +55,7 @@
   </section>
 
   <!-- 3 · the oceans pour out as blue pigment -->
-  <section class="pig pig--blue" id="blue" aria-labelledby="blue-title">
+  <section class="pig pig--blue" data-progress="Blue pigments" id="blue" aria-labelledby="blue-title">
     <div class="pig__pin">
       <div class="pig__text">
         <span class="eyebrow">01 · Phthalocyanine blues</span>
@@ -73,7 +73,7 @@
   </section>
 
   <!-- 4 · the land pours out as green pigment -->
-  <section class="pig pig--green" id="green" aria-labelledby="green-title">
+  <section class="pig pig--green" data-progress="Green pigments" id="green" aria-labelledby="green-title">
     <div class="pig__pin">
       <div class="pig__slot" data-pile="green" aria-hidden="true"><div class="pig__earth"></div></div>
       <div class="pig__text">
@@ -89,7 +89,7 @@
   </section>
 
   <!-- 5 · the range -->
-  <section class="range" id="range" aria-labelledby="range-title">
+  <section class="range" data-progress="Products" id="range" aria-labelledby="range-title">
     <div class="wrap">
       <div class="range__bar">
         <div>
@@ -217,7 +217,7 @@
   </section>
 
   <!-- 6 · applications -->
-  <section class="uses uses--dark" id="applications" aria-labelledby="uses-title">
+  <section class="uses uses--dark" data-progress="Applications" id="applications" aria-labelledby="uses-title">
     <div class="wrap">
       <header class="sec-head">
         <span class="eyebrow">Pigments for</span>
@@ -232,7 +232,7 @@
   </section>
 
   <!-- 7 · certifications: a pinned 3D deck, dealt by scroll -->
-  <section class="certs" id="certifications" aria-labelledby="certs-title">
+  <section class="certs" data-progress="Certifications" id="certifications" aria-labelledby="certs-title">
     <div class="certs__pin">
       <div class="wrap certs__layout">
         <div class="certs__info">
@@ -319,7 +319,7 @@
   </section>
 
   <!-- 7b · the numbers, policies and awards -->
-  <section class="proof" aria-label="Certification at a glance">
+  <section data-progress="Recognition" class="proof" aria-label="Certification at a glance">
     <div class="wrap">
       <div class="figures">
         <div class="figure reveal"><b data-countup="2006">2006</b><span>ISO 9001 &amp; 14001 certified since</span></div>
@@ -353,7 +353,7 @@
   </section>
 
   <!-- 8 · why subhasri -->
-  <section class="why" id="about" aria-labelledby="why-title">
+  <section class="why" data-progress="Why Subhasri" id="about" aria-labelledby="why-title">
     <div class="wrap">
       <header class="sec-head">
         <span class="eyebrow">Why Subhasri</span>
@@ -369,7 +369,7 @@
   </section>
 
   <!-- 9 · contact -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
+  <section class="contact" data-progress="Contact" id="contact" aria-labelledby="contact-title">
     <canvas class="contact__ink" aria-hidden="true"></canvas>
     <div class="wrap contact__grid">
       <div class="contact__intro">
@@ -429,7 +429,7 @@
 </footer>
 <!-- /site-footer -->
 
-<script src="js/site.js?v=57"></script>
+<script src="js/site.js?v=59"></script>
 <script src="js/nav.js?v=44"></script>
 <script src="js/ui.js?v=40"></script>
 <script src="js/story-snap.js?v=57"></script>
