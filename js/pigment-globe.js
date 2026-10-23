@@ -503,7 +503,9 @@ async function init() {
     // pours play forward and stay poured while the heaps are on screen or above;
     // scrolling back up past the blue section, the pigment flows back into the Earth
     // (gently, a rewind), so the earlier scenes show the whole globe again
-    if (target.blueIn < 0.4) { latchW = latchL = 0; }
+    // before the Earth has formed, there is nothing to rewind: clear it at once
+    if (target.intro < 0.25 || sm.intro < 0.25) { latchW = latchL = pourW = pourL = 0; }
+    else if (target.blueIn < 0.4) { latchW = latchL = 0; }
     else {
       latchW = Math.max(latchW, ease(seg(target.blue, 0.04, 0.8)));
       latchL = Math.max(latchL, ease(seg(target.green, 0.04, 0.8)));
