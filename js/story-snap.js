@@ -71,8 +71,11 @@
     };
     raf = requestAnimationFrame(step);
   }
-  // one leg's length: longer trips take longer, within reason
-  var msFor = function (dist) { return Math.min(2600, 700 + 420 * Math.abs(dist) / window.innerHeight); };
+  // every scene moves at the first scene's pace: the same distance per second
+  var msFor = function (dist) {
+    var pace = pos(intro, 0.505) / (FORM_MS + SPIN_MS);   // px per ms of scene 1
+    return Math.max(600, Math.abs(dist) / Math.max(0.05, pace));
+  };
 
   // the scene to go to from here, or null to let the page scroll normally
   function target(dir) {
@@ -89,7 +92,7 @@
     if (dir > 0 && t.i === 1 && y < f - 2) {
       play([{ y: f, ms: FORM_MS, ease: easeSine }, { y: t.y, ms: SPIN_MS, ease: easeSine }]);
     } else {
-      play([{ y: t.y, ms: msFor(t.y - y), ease: easeCubic }]);
+      play([{ y: t.y, ms: msFor(t.y - y), ease: easeSine }]);
     }
     return true;
   }
