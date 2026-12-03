@@ -18,6 +18,8 @@
   var subsEl = document.querySelector('[data-subs]'), cisEl = document.querySelector('[data-cis]');
   var list = document.querySelector('[data-grades]'), empty = document.querySelector('[data-empty]'), count = document.querySelector('[data-count]');
   var ronly = document.querySelector('[data-ronly]');
+  var countCi = document.createElement('i');
+  count.parentNode.appendChild(countCi);
 
   var inFamily = function (g, fam) { var r = g[fam]; return Object.keys(r).some(function (k) { return rated(r[k]); }); };
   var subsOf = function (fam) { return Object.keys(grades[0][fam]); };
@@ -37,6 +39,7 @@
   function render() {
     tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.family === state.family)); });
     spec.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ci === state.ci)); });
+    if (spec[0]) spec[0].closest('.spec').classList.toggle('has-pick', !!state.ci);
     var fam = state.family;
     var rows = grades.filter(function (g) {
       if (!inFamily(g, fam)) return false;
@@ -52,6 +55,7 @@
       return CI_ORDER.indexOf(a.ci) - CI_ORDER.indexOf(b.ci);
     });
     count.textContent = rows.length;
+    countCi.textContent = state.ci ? ' in ' + CI_NAME[state.ci] : '';
     empty.hidden = rows.length > 0;
     list.innerHTML = rows.map(function (g, i) {
       var rates = Object.keys(g[fam]).map(function (k) {
@@ -93,7 +97,7 @@
   spec.forEach(function (b) {
     b.addEventListener('click', function () {
       pickCi(state.ci === b.dataset.ci ? null : b.dataset.ci); chips(); render();
-      if (state.ci) document.getElementById('finder').scrollIntoView({ behavior: SP.reduced ? 'auto' : 'smooth' });
+      if (state.ci) document.getElementById('finder').scrollIntoView({ behavior: SP.reduced ? 'auto' : 'smooth', block: 'start' });
     });
   });
   ronly.addEventListener('change', function () { state.ronly = ronly.checked; render(); });
