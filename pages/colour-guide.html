@@ -8,10 +8,21 @@ group: customers
     <div class="cg-hero__copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Customers</span><span aria-hidden="true">/</span><span aria-current="page">Colour Guide</span></nav>
       <h1 class="h-xl">Colour<br><span class="grad">Guide</span></h1>
-      <p class="lede">Every grade we make, its masstone and tint, and how it performs in paint, ink and plastic. Pick your application to find yours.</p>
-      <a class="btn btn--primary" href="#finder">Find a grade</a>
+      <p class="lede">Seven colour indexes, nineteen grades: from reddish alpha blues to yellowish green. See the whole range, then find the grade for your paint, ink or plastic.</p>
     </div>
-    <div class="fan" data-fan aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="spec" aria-labelledby="spec-title">
+  <div class="wrap">
+    <header class="spec__head">
+      <h2 id="spec-title">Shade &amp; modification spectrum</h2>
+      <p>Each block is one colour index. Every stripe is one of our grades: masstone above, tint below. Click a block to see its grades.</p>
+    </header>
+    <div class="spec__scroll">
+      {{colour_spectrum}}
+      <p class="spec__axis" aria-hidden="true"><span>Redder</span><span>Greener</span><span>Yellower</span></p>
+    </div>
   </div>
 </section>
 
@@ -19,9 +30,9 @@ group: customers
   <div class="wrap">
     <h2 id="finder-title" class="visually-hidden">Find a grade</h2>
     <div class="fam" role="tablist" aria-label="Application">
-      <button class="fam__tab" role="tab" type="button" data-family="paint" aria-selected="true"><img src="assets/pages/colour/paint.webp" alt="" width="573" height="425"><span><b>Paint &amp; textile</b><small>Water-based · Alkyd · Alkyd melamine</small></span></button>
-      <button class="fam__tab" role="tab" type="button" data-family="ink" aria-selected="false"><img src="assets/pages/colour/ink.webp" alt="" width="552" height="407"><span><b>Ink</b><small>Water-based · PU · Vinyl · NC · DEG · Oil-based</small></span></button>
-      <button class="fam__tab" role="tab" type="button" data-family="plastic" aria-selected="false"><img src="assets/pages/colour/plastic.webp" alt="" width="573" height="420"><span><b>Plastic</b><small>LDPE · PVC · Fibre</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="paint" aria-selected="true"><span><b>Paint &amp; textile</b><small>Water-based · Alkyd · Alkyd melamine</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="ink" aria-selected="false"><span><b>Ink</b><small>Water-based · PU · Vinyl · NC · DEG · Oil-based</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="plastic" aria-selected="false"><span><b>Plastic</b><small>LDPE · PVC · Fibre</small></span></button>
     </div>
 
     <div class="filters" aria-label="Filters">
@@ -48,7 +59,7 @@ group: customers
       <span><i class="dot dot--s"></i>S · Suitable</span>
       <span><i class="dot dot--ns"></i>NS · Not suitable</span>
       <span><i class="dot dot--na"></i>Not rated</span>
-      <p>Swatches are on-screen approximations of masstone and tint. For an exact match, ask us for a sample.</p>
+      <p>On-screen colours are a guide only: differences between grades are shown stronger than they are, so the range is easy to read. For an exact match, ask us for a sample.</p>
     </div>
   </div>
 </section>

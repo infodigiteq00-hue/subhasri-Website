@@ -1,5 +1,5 @@
-/* Colour Guide: builds the swatch fan and the filterable grade cards from the
-   grade data in #grades. The address can preselect a filter: #ci=G7, #family=ink. */
+/* Colour Guide: the shade spectrum filters the grade cards built from the grade
+   data in #grades. The address can preselect a filter: #ci=G7, #family=ink. */
 (function () {
   'use strict';
   var dataEl = document.getElementById('grades');
@@ -8,21 +8,9 @@
   var rgb = function (c) { return 'rgb(' + c.join(',') + ')'; };
   var RATE = { R: 'Recommended', S: 'Suitable', NS: 'Not suitable' };
   var CI_ORDER = ['B15:0', 'B15:1', 'B15:2', 'B15:3', 'B15:4', 'G7', 'G36'];
-  var CI_NAME = { 'B15:0': 'Blue 15:0', 'B15:1': 'Blue 15:1', 'B15:2': 'Blue 15:2', 'B15:3': 'Blue 15:3', 'B15:4': 'Blue 15:4', G7: 'Green 7', G36: 'Green 36' };
+  var CI_NAME = { 'B15:0': 'PB 15:0', 'B15:1': 'PB 15:1', 'B15:2': 'PB 15:2', 'B15:3': 'PB 15:3', 'B15:4': 'PB 15:4', G7: 'PG 7', G36: 'PG 36' };
+  var spec = Array.prototype.slice.call(document.querySelectorAll('.spec__ci'));
   var rated = function (v) { return v === 'R' || v === 'S' || v === 'NS'; };
-
-  /* ── the fan ── */
-  var fan = document.querySelector('[data-fan]');
-  if (fan) {
-    var sorted = grades.slice().sort(function (a, b) { return CI_ORDER.indexOf(a.ci) - CI_ORDER.indexOf(b.ci); });
-    var n = sorted.length, spread = 110;
-    fan.innerHTML = sorted.map(function (g, i) {
-      var a = -spread / 2 + spread * i / (n - 1);
-      return '<div class="fan__card" style="--a:' + a.toFixed(1) + 'deg;--delay:' + (i * 30) + 'ms"><b style="background:' + rgb(g.mass) + '"></b><b style="background:' + rgb(g.tint) + '"></b><span>' + g.name.replace(/^(Green|Blue) /, '') + '</span></div>';
-    }).join('');
-    var openFan = function () { fan.classList.add('is-open'); };
-    if (SP.reduced) openFan(); else setTimeout(openFan, 250);
-  }
 
   /* ── state ── */
   var state = { family: 'paint', sub: null, ci: null, ronly: false };
@@ -48,6 +36,7 @@
 
   function render() {
     tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.family === state.family)); });
+    spec.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ci === state.ci)); });
     var fam = state.family;
     var rows = grades.filter(function (g) {
       if (!inFamily(g, fam)) return false;
@@ -80,12 +69,14 @@
     var h = decodeURIComponent(location.hash.slice(1));
     var ci = /(?:^|&)ci=([^&]+)/.exec(h), fam = /(?:^|&)family=([^&]+)/.exec(h);
     if (fam && grades[0][fam[1]]) state.family = fam[1];
-    if (ci) {
-      state.ci = ci[1];
-      // pick a family the grade is made for
-      if (!grades.some(function (g) { return g.ci === state.ci && inFamily(g, state.family); })) {
-        ['paint', 'ink', 'plastic'].some(function (f) { if (grades.some(function (g) { return g.ci === state.ci && inFamily(g, f); })) { state.family = f; return true; } });
-      }
+    if (ci) pickCi(ci[1]);
+  }
+  // choose a colour index, switching to an application it is made for if needed
+  function pickCi(ci) {
+    state.ci = ci;
+    if (ci && !grades.some(function (g) { return g.ci === ci && inFamily(g, state.family); })) {
+      state.sub = null;
+      ['paint', 'ink', 'plastic'].some(function (f) { if (grades.some(function (g) { return g.ci === ci && inFamily(g, f); })) { state.family = f; return true; } });
     }
   }
 
@@ -99,6 +90,12 @@
   });
   subsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-sub]'); if (!b) return; state.sub = state.sub === b.dataset.sub ? null : b.dataset.sub; chips(); render(); });
   cisEl.addEventListener('click', function (e) { var b = e.target.closest('[data-ci]'); if (!b) return; state.ci = state.ci === b.dataset.ci ? null : b.dataset.ci; chips(); render(); });
+  spec.forEach(function (b) {
+    b.addEventListener('click', function () {
+      pickCi(state.ci === b.dataset.ci ? null : b.dataset.ci); chips(); render();
+      if (state.ci) document.getElementById('finder').scrollIntoView({ behavior: SP.reduced ? 'auto' : 'smooth' });
+    });
+  });
   ronly.addEventListener('change', function () { state.ronly = ronly.checked; render(); });
   document.querySelector('[data-reset]').addEventListener('click', function () { state.sub = null; state.ci = null; state.ronly = false; ronly.checked = false; chips(); render(); });
 

@@ -224,6 +224,25 @@ def blocks(root):
             'ink': {'Water-based': g['ink_water_based'], 'PU': g['pu'], 'Vinyl': g['vinyl'], 'NC': g['nc'], 'DEG': g['deg'], 'Oil-based': g['oil_based']},
             'plastic': {'LDPE': g['ldpe'], 'PVC': g['pvc'], 'Fibre': g['fiber']},
         })
+    # on-screen colours: measured swatches are near-identical, so shade.py lays them on the
+    # colour-index path (reddish blue -> yellowish green) with their differences amplified
+    import shade
+    for g, (m, t) in zip(clean, shade.display(clean)):
+        g['mass'], g['tint'] = m, t
+    rgb = lambda c: 'rgb(%d,%d,%d)' % tuple(c)
+    CIN = {'B15:0': 'PB 15:0', 'B15:1': 'PB 15:1', 'B15:2': 'PB 15:2', 'B15:3': 'PB 15:3', 'B15:4': 'PB 15:4', 'G7': 'PG 7', 'G36': 'PG 36'}
+    groups = []
+    for title, sub, cis in shade.GROUPS:
+        cols = []
+        for ci in cis:
+            gs = [g for g in clean if g['ci'] == ci]
+            strips = ''.join(f'<i style="--m:{rgb(g["mass"])};--t:{rgb(g["tint"])}" title="{esc(g["name"])}"></i>' for g in gs)
+            names = ', '.join(g['name'].replace('Blue ', '').replace('Green ', '') for g in gs)
+            cols.append(f'<button type="button" class="spec__ci" data-ci="{ci}" aria-label="{CIN[ci]}: {len(gs)} grade{"s" if len(gs) > 1 else ""}, show them">'
+                        f'<span class="spec__swatch">{strips}</span><b>{CIN[ci]}</b><small>{esc(names)}</small></button>')
+        groups.append(f'<div class="spec__group" style="--n:{len(cis)}"><p class="spec__label"><b>{title}</b>'
+                      + (f'<span>{sub}</span>' if sub else '') + f'</p><div class="spec__cols">{"".join(cols)}</div></div>')
+    b['colour_spectrum'] = '<div class="spec__row">' + ''.join(groups) + '</div>'
     b['colour_data'] = '<script type="application/json" id="grades">' + json.dumps(clean).replace('</', '<\\/') + '</script>'
     b['colour_count'] = str(len(clean))
 
