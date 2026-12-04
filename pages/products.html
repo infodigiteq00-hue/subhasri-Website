@@ -9,7 +9,10 @@ group: customers
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Customers</span><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
       <h1 class="h-xl">Products</h1>
     </div>
-    <p class="lede">Seven products from one chemistry: copper phthalocyanine blues and greens, the crude they are made from, and the salts the process yields.</p>
+    <div>
+      <p class="lede">Seven products from one chemistry: copper phthalocyanine blues and greens, the crude they are made from, and the salts the process yields.</p>
+      <a class="prod__link" href="#product-list">Product list: every pigment grade by application ↓</a>
+    </div>
   </div>
 </section>
 
@@ -116,5 +119,17 @@ group: customers
     </article>
   </div>
 </div>
+
+<section class="sec sec--soft gl" id="product-list" aria-labelledby="gl-title">
+  <div class="wrap">
+    <header class="gl__head">
+      <span class="eyebrow">Product list</span>
+      <h2 id="gl-title" class="h-l">Every grade, and where it works.</h2>
+      <p>Properties and applications for each of our pigment grades. Pick an application to see the grades made for it.</p>
+    </header>
+    {{grade_list}}
+    <p class="gl__note"><i class="gl__y" aria-hidden="true">✓</i> Suitable <i class="gl__n" aria-hidden="true">–</i> Not recommended · Need a grade for something else? <a href="index.html#contact">Ask us for a sample</a>.</p>
+  </div>
+</section>
 
 <a class="next-page" href="colour-guide.html"><div class="wrap"><div><small>Next</small><strong>Colour Guide</strong></div><span class="round" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a>

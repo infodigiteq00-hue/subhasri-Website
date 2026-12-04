@@ -257,4 +257,6 @@ def blocks(root):
         bits = ''.join('1' if mask.getpixel((int((i + .5) / W * mask.width), y)) > 127 else '0' for i in range(W))
         rows.append(f'{int(bits, 2):0{W // 4}x}')
     b['world_dots'] = f'data-w="{W}" data-h="{H}" data-lat0="{LAT0}" data-lat1="{LAT1}" data-rows="{",".join(rows)}"'
+    import gradelist
+    b['grade_list'] = gradelist.render()
     return b
