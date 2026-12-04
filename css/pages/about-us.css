@@ -56,3 +56,9 @@
 .tl.is-static .tl__track { width: auto; flex-direction: column; align-items: stretch; transform: none; gap: 14px; margin-top: 40px; }
 .tl.is-static .chap { width: auto; min-height: 0; }
 .tl.is-static .chap--photo { min-height: 380px; }
+
+/* the founder, beside the founding quote */
+.au-founder { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; }
+.au-founder img { flex: none; width: 112px; height: 140px; object-fit: cover; border-radius: 14px; }
+.au-founder figcaption { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.au-founder b { font-weight: 500; font-size: 17px; color: var(--ink); }
