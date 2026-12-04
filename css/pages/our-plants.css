@@ -93,3 +93,8 @@
 @media (prefers-reduced-motion: reduce) {
   .spec__art .flow, .ring__run { animation: none; }
 }
+
+/* a full-width photo from the packing hall */
+.pl-shot { margin: 0; }
+.pl-shot img { display: block; width: 100%; height: clamp(260px, 36vw, 520px); object-fit: cover; object-position: 50% 30%; }
+.pl-shot figcaption { padding-top: 14px; font-size: 13.5px; color: var(--muted); }
