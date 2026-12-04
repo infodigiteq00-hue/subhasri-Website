@@ -40,3 +40,7 @@ a.ccard:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -30px rgba(
   .ct-hero::after { background: linear-gradient(180deg, transparent 20%, rgba(10, 16, 34, .9) 75%); }
 }
 @media (prefers-reduced-motion: reduce) { .ct-pin i { animation: none; } }
+
+/* who answers the email */
+.ccard__who { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+.ccard__who img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, .6); }
