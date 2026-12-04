@@ -62,14 +62,23 @@ def delta(p, q):
 
 
 def display(grades):
-    """grades: [{ci, mass, tint}] with measured RGB; returns [(mass, tint)] display RGB in the same order."""
-    mean = {}
+    """grades: [{ci, mass, tint}] with measured RGB (or None if never measured); returns [(mass, tint)] display RGB in the same order."""
+    mean, lifts = {}, {}
     for g in grades:
-        mean.setdefault(g['ci'], []).append(to_lab(g['mass']))
+        if g['mass']:
+            mean.setdefault(g['ci'], []).append(to_lab(g['mass']))
+            lifts.setdefault(g['ci'], []).append(to_lab(g['tint'])[0] - to_lab(g['mass'])[0])
     mean = {k: [sum(c) / len(v) for c in zip(*v)] for k, v in mean.items()}
     out = []
     for g in grades:
         A = to_lab(hexrgb(ANCHOR[g['ci']]))
+        if not g['mass']:   # never measured: show it at its colour index's anchor, with an average tint
+            mass = A
+            ls = lifts.get(g['ci']) or [v for l in lifts.values() for v in l]
+            w = max(0.3, min(0.75, 0.25 + 2.2 * sum(ls) / len(ls)))
+            W = to_lab([255, 255, 255])
+            out.append((to_rgb(mass), to_rgb([mass[i] + (W[i] - mass[i]) * w for i in range(3)])))
+            continue
         M = to_lab(g['mass'])
         off = [(M[i] - mean[g['ci']][i]) * SPREAD for i in range(3)]
         n = sum(o * o for o in off) ** .5

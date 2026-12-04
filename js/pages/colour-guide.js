@@ -6,18 +6,17 @@
   if (!dataEl) return;
   var grades = JSON.parse(dataEl.textContent);
   var rgb = function (c) { return 'rgb(' + c.join(',') + ')'; };
-  var RATE = { R: 'Recommended', S: 'Suitable', NS: 'Not suitable' };
+  var RATE = { Y: 'Suitable', N: 'Not recommended' };
   var CI_ORDER = ['B15:0', 'B15:1', 'B15:2', 'B15:3', 'B15:4', 'G7', 'G36'];
   var CI_NAME = { 'B15:0': 'PB 15:0', 'B15:1': 'PB 15:1', 'B15:2': 'PB 15:2', 'B15:3': 'PB 15:3', 'B15:4': 'PB 15:4', G7: 'PG 7', G36: 'PG 36' };
   var spec = Array.prototype.slice.call(document.querySelectorAll('.spec__ci'));
-  var rated = function (v) { return v === 'R' || v === 'S' || v === 'NS'; };
+  var rated = function (v) { return v === 'Y' || v === 'N'; };
 
   /* ── state ── */
-  var state = { family: 'paint', sub: null, ci: null, ronly: false };
+  var state = { family: 'paint', sub: null, ci: null };
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.fam__tab'));
   var subsEl = document.querySelector('[data-subs]'), cisEl = document.querySelector('[data-cis]');
   var list = document.querySelector('[data-grades]'), empty = document.querySelector('[data-empty]'), count = document.querySelector('[data-count]');
-  var ronly = document.querySelector('[data-ronly]');
   var countCi = document.createElement('i');
   count.parentNode.appendChild(countCi);
 
@@ -44,23 +43,16 @@
     var rows = grades.filter(function (g) {
       if (!inFamily(g, fam)) return false;
       if (state.ci && g.ci !== state.ci) return false;
-      var ok = function (v) { return state.ronly ? v === 'R' : (v === 'R' || v === 'S'); };
-      if (state.sub) return ok(g[fam][state.sub]);
-      if (state.ronly) return Object.keys(g[fam]).some(function (k) { return g[fam][k] === 'R'; });
-      return true;
+      return state.sub ? g[fam][state.sub] === 'Y' : true;
     });
-    // recommended first for the chosen use, then by colour index
-    rows.sort(function (a, b) {
-      if (state.sub) { var d = (a[fam][state.sub] === 'R' ? 0 : 1) - (b[fam][state.sub] === 'R' ? 0 : 1); if (d) return d; }
-      return CI_ORDER.indexOf(a.ci) - CI_ORDER.indexOf(b.ci);
-    });
+    rows.sort(function (a, b) { return CI_ORDER.indexOf(a.ci) - CI_ORDER.indexOf(b.ci); });
     count.textContent = rows.length;
     countCi.textContent = state.ci ? ' in ' + CI_NAME[state.ci] : '';
     empty.hidden = rows.length > 0;
     list.innerHTML = rows.map(function (g, i) {
       var rates = Object.keys(g[fam]).map(function (k) {
-        var v = g[fam][k], cls = v === 'R' ? 'r' : v === 'S' ? 's' : v === 'NS' ? 'ns' : 'na';
-        return '<div' + (k === state.sub ? ' class="is-hit"' : '') + '><dt>' + k + '</dt><dd><i class="dot dot--' + cls + '"></i>' + (RATE[v] || 'Not rated') + '</dd></div>';
+        var v = g[fam][k], cls = v === 'Y' ? 'r' : 'ns';
+        return '<div' + (k === state.sub ? ' class="is-hit"' : '') + '><dt>' + k + '</dt><dd><i class="dot dot--' + cls + '"></i>' + RATE[v] + '</dd></div>';
       }).join('');
       return '<li class="grade" style="--n:' + i + '">' +
         '<div class="drawdown" style="--m:' + rgb(g.mass) + ';--t:' + rgb(g.tint) + '" role="img" aria-label="' + g.name + ' masstone and tint"><b></b><i></i><small>Masstone</small><small>Tint</small></div>' +
@@ -80,7 +72,7 @@
     state.ci = ci;
     if (ci && !grades.some(function (g) { return g.ci === ci && inFamily(g, state.family); })) {
       state.sub = null;
-      ['paint', 'ink', 'plastic'].some(function (f) { if (grades.some(function (g) { return g.ci === ci && inFamily(g, f); })) { state.family = f; return true; } });
+      ['paint', 'ink', 'plastic', 'other'].some(function (f) { if (grades.some(function (g) { return g.ci === ci && inFamily(g, f); })) { state.family = f; return true; } });
     }
   }
 
@@ -100,8 +92,7 @@
       if (state.ci) document.getElementById('finder').scrollIntoView({ behavior: SP.reduced ? 'auto' : 'smooth', block: 'start' });
     });
   });
-  ronly.addEventListener('change', function () { state.ronly = ronly.checked; render(); });
-  document.querySelector('[data-reset]').addEventListener('click', function () { state.sub = null; state.ci = null; state.ronly = false; ronly.checked = false; chips(); render(); });
+  document.querySelector('[data-reset]').addEventListener('click', function () { state.sub = null; state.ci = null; chips(); render(); });
 
   fromHash(); chips(); render();
   window.addEventListener('hashchange', function () { fromHash(); chips(); render(); });

@@ -8,7 +8,7 @@ group: customers
     <div class="cg-hero__copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Customers</span><span aria-hidden="true">/</span><span aria-current="page">Colour Guide</span></nav>
       <h1 class="h-xl">Colour<br><span class="grad">Guide</span></h1>
-      <p class="lede">Seven colour indexes, nineteen grades: from reddish alpha blues to yellowish green. See the whole range, then find the grade for your paint, ink or plastic.</p>
+      <p class="lede">Seven colour indexes, {{colour_count}} grades: from reddish alpha blues to yellowish green. See the whole range, then find the grade for your paint, ink or plastic.</p>
     </div>
   </div>
 </section>
@@ -30,9 +30,10 @@ group: customers
   <div class="wrap">
     <h2 id="finder-title" class="visually-hidden">Find a grade</h2>
     <div class="fam" role="tablist" aria-label="Application">
-      <button class="fam__tab" role="tab" type="button" data-family="paint" aria-selected="true"><span><b>Paint &amp; textile</b><small>Water-based · Alkyd · Alkyd melamine</small></span></button>
-      <button class="fam__tab" role="tab" type="button" data-family="ink" aria-selected="false"><span><b>Ink</b><small>Water-based · PU · Vinyl · NC · DEG · Oil-based</small></span></button>
-      <button class="fam__tab" role="tab" type="button" data-family="plastic" aria-selected="false"><span><b>Plastic</b><small>LDPE · PVC · Fibre</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="paint" aria-selected="true"><span><b>Paints &amp; coatings</b><small>Water based · Solvent based · Powder coating</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="ink" aria-selected="false"><span><b>Inks</b><small>Water based · Gravure · Oil based</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="plastic" aria-selected="false"><span><b>Plastics</b><small>General · Fibre · Rubber</small></span></button>
+      <button class="fam__tab" role="tab" type="button" data-family="other" aria-selected="false"><span><b>Others</b><small>Textile · Dry / detergent · Agro</small></span></button>
     </div>
 
     <div class="filters" aria-label="Filters">
@@ -45,7 +46,6 @@ group: customers
         <div class="filters__chips" data-cis></div>
       </div>
       <div class="filters__foot">
-        <label class="switch"><input type="checkbox" data-ronly><span></span>Recommended only</label>
         <p class="filters__count" aria-live="polite"><b data-count>0</b> grades</p>
         <button type="button" class="filters__reset" data-reset>Reset</button>
       </div>
@@ -55,10 +55,8 @@ group: customers
     <p class="grades__empty" data-empty hidden>No grade matches all of those. Try fewer filters, or <a href="index.html#contact">ask us</a>: we make application-specific grades.</p>
 
     <div class="legend" aria-label="Key">
-      <span><i class="dot dot--r"></i>R · Recommended</span>
-      <span><i class="dot dot--s"></i>S · Suitable</span>
-      <span><i class="dot dot--ns"></i>NS · Not suitable</span>
-      <span><i class="dot dot--na"></i>Not rated</span>
+      <span><i class="dot dot--r"></i>Suitable</span>
+      <span><i class="dot dot--ns"></i>Not recommended</span>
       <p>On-screen colours are a guide only: differences between grades are shown stronger than they are, so the range is easy to read. For an exact match, ask us for a sample.</p>
     </div>
   </div>

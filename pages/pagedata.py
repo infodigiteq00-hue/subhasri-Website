@@ -213,17 +213,26 @@ def blocks(root):
         for i, k in enumerate(arch))
 
     # ── colour guide data ──
-    clean = []
-    for g in grades:
-        num = lambda v: round(float(v or 0))
-        clean.append({
-            'name': g['colour_name'], 'ci': g['colour_code'], 'remark': g['remark'].replace('suiable', 'suitable').replace('suitabe', 'suitable'),
-            'mass': [num(g['masstone_r']), num(g['masstone_g']), num(g['masstone_b'])],
-            'tint': [num(g['tt_r']), num(g['tt_g']), num(g['tt_b'])],
-            'paint': {'Water-based': g['paint_water_based'], 'Alkyd': g['alkyd'], 'Alkyd melamine': g['alkyd_melamine']},
-            'ink': {'Water-based': g['ink_water_based'], 'PU': g['pu'], 'Vinyl': g['vinyl'], 'NC': g['nc'], 'DEG': g['deg'], 'Oil-based': g['oil_based']},
-            'plastic': {'LDPE': g['ldpe'], 'PVC': g['pvc'], 'Fibre': g['fiber']},
-        })
+    # grades and uses come from the product list (gradelist.py); measured colours, where the
+    # old colour guide had the grade, from colour-guide.json
+    import gradelist
+    measured = {g['colour_name'].split()[-1]: g for g in grades}
+    num = lambda v: round(float(v or 0))
+    clean, seen = [], {}
+    for fam, _, uses, rows in gradelist.TABLES:
+        for ci, code, text, marks in rows:
+            if code not in seen:
+                m = measured.get(code)
+                seen[code] = {'name': ('Blue ' if ci.startswith('B') else 'Green ') + code, 'ci': ci, 'remark': text,
+                              'mass': [num(m['masstone_r']), num(m['masstone_g']), num(m['masstone_b'])] if m else None,
+                              'tint': [num(m['tt_r']), num(m['tt_g']), num(m['tt_b'])] if m else None}
+                clean.append(seen[code])
+            seen[code][fam] = dict(zip(uses, marks))
+    for g in clean:   # every grade lists every family, blank where it isn't made for it
+        for fam, _, uses, _ in gradelist.TABLES:
+            g.setdefault(fam, {u: '' for u in uses})
+    order = ['B15:0', 'B15:1', 'B15:2', 'B15:3', 'B15:4', 'G7', 'G36']
+    clean.sort(key=lambda g: order.index(g['ci']))
     # on-screen colours: measured swatches are near-identical, so shade.py lays them on the
     # colour-index path (reddish blue -> yellowish green) with their differences amplified
     import shade

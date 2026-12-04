@@ -96,3 +96,8 @@
   .gl__table td.gl__use { width: auto; display: grid; gap: 2px; padding-top: 10px !important; border-top: 1px solid var(--line) !important; font-size: 15px; }
   .gl__table td.gl__use::before { content: attr(data-use); font-size: 11px; color: var(--muted); }
 }
+
+/* the Pigment Blue 15 shades, as small dishes */
+.shades { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; }
+.shades li { display: grid; justify-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.shades img { width: 64px; height: 64px; filter: drop-shadow(0 8px 10px rgba(13, 20, 36, .2)); }
