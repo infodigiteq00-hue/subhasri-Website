@@ -81,3 +81,4 @@
 .person .founder__name { font-size: 17px; }
 .person a { font-size: 13.5px; color: var(--blue); text-decoration: none; overflow-wrap: anywhere; }
 .person a:hover { text-decoration: underline; }
+.founder__role a { color: var(--blue); text-decoration: none; overflow-wrap: anywhere; }
