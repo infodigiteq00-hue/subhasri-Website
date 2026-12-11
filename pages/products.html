@@ -11,7 +11,7 @@ group: customers
     </div>
     <div>
       <p class="lede">Seven products from one chemistry: copper phthalocyanine blues and greens, the crude they are made from, and the salts the process yields.</p>
-      <a class="prod__link" href="#product-list">Product list: every pigment grade by application ↓</a>
+      <a class="prod__link" href="#grade-specifications">View grade specifications and RGB values ↓</a>
     </div>
   </div>
 </section>
@@ -39,7 +39,9 @@ group: customers
         <h2>Pigment Blue 15:0 – 15:4 <small>From reddish to greenish blue</small></h2>
         <ul class="shades" aria-label="Pigment Blue 15 shades">
           <li><img src="assets/products/pb15-0-s.webp" alt="" width="240" height="240" loading="lazy"><span>15:0</span></li>
+          <li><img src="assets/products/pb15-1-s.webp" alt="" width="240" height="240" loading="lazy"><span>15:1</span></li>
           <li><img src="assets/products/pb15-2-s.webp" alt="" width="240" height="240" loading="lazy"><span>15:2</span></li>
+          <li><img src="assets/products/pb15-3-s.webp" alt="" width="240" height="240" loading="lazy"><span>15:3</span></li>
           <li><img src="assets/products/pb15-4-s.webp" alt="" width="240" height="240" loading="lazy"><span>15:4</span></li>
         </ul>
         <p>We make the full Pigment Blue 15 family. The alpha forms, 15:0, 15:1 and 15:2, give a reddish blue; 15:2 is the non-crystallising, non-flocculating grade for solvent-based industrial and automotive coatings.</p>
@@ -126,7 +128,19 @@ group: customers
   </div>
 </div>
 
-<section class="sec sec--soft gl" id="product-list" aria-labelledby="gl-title">
+<section class="sec sec--soft gr" id="grade-specifications" aria-labelledby="gr-title">
+  <div class="wrap">
+    <header class="gr__head">
+      <h2 id="gr-title" class="h-l">Grade specifications</h2>
+      <p>Choose an application and open a grade to see its exact masstone and tint RGB values, remarks, and suitability.</p>
+    </header>
+    {{grade_specs}}
+    <p class="gr__note">Grade data from 2 December 2026. Screen colours are indicative. Results can vary with the pigment and testing method.</p>
+    <a class="prod__link" href="#product-list">View the general product list ↓</a>
+  </div>
+</section>
+
+<section class="sec gl" id="product-list" aria-labelledby="gl-title">
   <div class="wrap">
     <header class="gl__head">
       <span class="eyebrow">Product list</span>

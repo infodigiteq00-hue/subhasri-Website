@@ -397,12 +397,14 @@ async function init() {
   //   0.52–0.60 sets to the horizon (top 25% showing) · 0.60–0.88 statement (ui.js)
   //   0.90–1.00 rises back to the centre · then glides to the blue heap, then the green one
   const intro = document.querySelector('.intro');
+  const introPin = intro.querySelector('.intro__pin');
   const blue = document.querySelector('.pig--blue');
   const green = document.querySelector('.pig--green');
   const blueSlot = blue.querySelector('[data-pile]'), greenSlot = green.querySelector('[data-pile]');
   const blueEarth = blue.querySelector('.pig__earth'), greenEarth = green.querySelector('.pig__earth');
   const welcomePre = document.querySelector('.welcome__pre');
   const welcomeLogo = document.querySelector('.welcome__name img');
+  const bendStart = 0.03;
 
   const pinned = el => clamp(-el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - vh));
   const arriving = el => clamp(1 - el.getBoundingClientRect().top / vh);
@@ -454,21 +456,23 @@ async function init() {
     for (const key in sm) sm[key] = mix(sm[key], target[key], k);
     const p = sm.intro;
 
-    // the HTML logo hands over to the identical WebGL logo as soon as scrolling starts
-    setStyle(welcomePre, 'opacity', (1 - seg(p, 0, 0.03)).toFixed(3));
-    setStyle(welcomePre, 'transform', `translateY(${(-seg(p, 0, 0.03) * 30).toFixed(1)}px)`);
-    setStyle(welcomeLogo, 'opacity', (1 - seg(p, 0.01, 0.025)).toFixed(3));
+    // Show exactly one wordmark. The HTML image gives way when the mesh starts to bend.
+    const bending = p >= bendStart;
+    setStyle(welcomePre, 'opacity', (1 - seg(p, 0, bendStart)).toFixed(3));
+    setStyle(welcomePre, 'transform', `translateY(${(-seg(p, 0, bendStart) * 30).toFixed(1)}px)`);
+    setStyle(welcomeLogo, 'opacity', bending ? '0' : '1');
 
     // bend, then the Earth grows out of the band
     const narrow = vw <= 760, cx = document.documentElement.clientWidth / 2;
-    const W = Math.min(vw * (narrow ? 0.9 : 0.78), 1000) * unit, R0 = W / TAU;
+    const logoRect = welcomeLogo.getBoundingClientRect();
+    const W = logoRect.width * unit, R0 = W / TAU;
     LU.uLogoW.value = W;
-    toWorld(cx, vh * 0.5, LU.uLogoC.value);
-    LU.uBend.value = ease(seg(p, 0.03, 0.2));
+    toWorld(logoRect.left + logoRect.width / 2, introPin.clientHeight / 2, LU.uLogoC.value);
+    LU.uBend.value = ease(seg(p, bendStart, 0.2));
     const grow = seg(p, 0.19, 0.32);
     EU.uGrow.value = grow;
     LU.uFade.value = 1 - seg(p, 0.24, 0.32);
-    logo.visible = LU.uFade.value > 0;
+    logo.visible = bending && LU.uFade.value > 0;
     // exactly one turn, then it holds still
     const spin = TAU * ease(seg(p, 0.32, 0.5));
     LU.uSpin.value = spin;
@@ -540,7 +544,7 @@ async function init() {
     const gone = settled && green.getBoundingClientRect().bottom < 1;
     if (gone !== hidden) { hidden = gone; canvas.style.visibility = gone ? 'hidden' : ''; }
     if (gone) { lastKey = ''; return; }
-    const key = [vw, vh, E.x, E.y, radius, U.uBlue.value.x, U.uBlue.value.y, U.uGreen.value.x, U.uGreen.value.y]
+    const key = [vw, vh, Number(logo.visible), LU.uBend.value, E.x, E.y, radius, U.uBlue.value.x, U.uBlue.value.y, U.uGreen.value.x, U.uGreen.value.y]
       .map(v => v.toFixed(4)).join();
     if (settled && !earth.visible && key === lastKey) return;   // still frame: keep the last one
     lastKey = key;

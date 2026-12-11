@@ -76,24 +76,34 @@
   update();
 })();
 
-/* Product list: one tab per application */
-(function () {
+/* The grade reference and general product list each have their own application tabs. */
+document.querySelectorAll('.gl__tabs').forEach(function (tablist) {
   'use strict';
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.gl__tabs [role="tab"]'));
-  function pick(t) {
-    tabs.forEach(function (b) {
-      var on = b === t;
-      b.setAttribute('aria-selected', String(on));
-      b.tabIndex = on ? 0 : -1;
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+  var tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  function pick(active) {
+    tabs.forEach(function (tab) {
+      var on = tab === active;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
     });
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { pick(t); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-      next.focus(); pick(next);
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { pick(tab); });
+    tab.addEventListener('keydown', function (event) {
+      var next;
+      switch (event.key) {
+        case 'ArrowRight': next = tabs[(i + 1) % tabs.length]; break;
+        case 'ArrowLeft': next = tabs[(i + tabs.length - 1) % tabs.length]; break;
+        case 'Home': next = tabs[0]; break;
+        case 'End': next = tabs[tabs.length - 1]; break;
+        default: return;
+      }
+      event.preventDefault();
+      pick(next);
+      next.focus();
     });
   });
-})();
+  pick(tabs.find(function (tab) { return tab.getAttribute('aria-selected') === 'true'; }) || tabs[0]);
+  tablist.hidden = false;
+});

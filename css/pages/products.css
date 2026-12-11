@@ -97,7 +97,50 @@
   .gl__table td.gl__use::before { content: attr(data-use); font-size: 11px; color: var(--muted); }
 }
 
-/* the Pigment Blue 15 shades, as small dishes */
-.shades { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; }
+/* Pigment Blue 15 photographs and colour-guide swatches */
+.shades { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 64px)); gap: clamp(8px, 1.4vw, 18px); }
 .shades li { display: grid; justify-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
-.shades img { width: 64px; height: 64px; filter: drop-shadow(0 8px 10px rgba(13, 20, 36, .2)); }
+.shades img { width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 8px 10px rgba(13, 20, 36, .2)); }
+
+/* Workbook reference */
+#grade-specifications, #product-list { scroll-margin-top: 74px; }
+.gr__head { display: grid; gap: 14px; max-width: 690px; margin-bottom: clamp(24px, 4vw, 44px); }
+.gr__head p, .gr__note { color: var(--muted); }
+.gr__tabs[hidden] { display: none; }
+.gr__tabs:not([hidden]) ~ .gr__panel .gr__panel-title { display: none; }
+.gr__panel-title { margin-block: 26px 14px; }
+.gr__grade { background: #fff; border: 1px solid var(--line-2); border-radius: 14px; }
+.gr__grade + .gr__grade { margin-top: 8px; }
+.gr__grade summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: clamp(12px, 2.5vw, 36px); padding: 13px clamp(12px, 2vw, 24px); cursor: pointer; border-radius: 13px; list-style: none; }
+.gr__grade summary::-webkit-details-marker { display: none; }
+.gr__grade summary:hover { background: var(--bg-soft); }
+.gr__identity { display: grid; gap: 2px; }
+.gr__identity b { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.gr__identity small { color: var(--muted); font-size: 12.5px; }
+.gr__preview { display: flex; gap: 4px; }
+.gr__preview i { display: block; width: clamp(22px, 4vw, 48px); height: 20px; border-radius: 5px; }
+.gr__toggle { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-2); }
+.gr__toggle::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-2px) rotate(45deg); }
+.gr__grade[open] .gr__toggle::after { transform: translateY(2px) rotate(225deg); }
+.gr__detail { display: grid; gap: 20px; padding: clamp(14px, 2vw, 24px); border-top: 1px solid var(--line); }
+.gr__values, .gr__applications { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px; }
+.gr__value { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 11px; }
+.gr__value i { flex: none; width: 34px; height: 34px; border-radius: 6px; }
+.gr__measure { font-size: 13px; font-weight: 500; }
+.gr__rgb { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gr__rgb b { color: var(--muted); font-weight: 500; }
+.gr__remark { color: var(--ink-2); font-size: 15px; }
+.gr__application { min-width: 0; padding: 12px; background: var(--bg-soft); border-radius: 11px; }
+.gr__application h4 { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.gr__application dl { margin: 0; }
+.gr__application dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; padding-block: 5px; font-size: 12.5px; }
+.gr__application dl div + div { border-top: 1px solid var(--line); }
+.gr__rating { flex: none; margin: 0; font-weight: 500; }
+.gr__rating--r { color: #166146; }
+.gr__rating--s { color: #2a4c8b; }
+.gr__rating--ns { color: var(--muted); }
+.gr__note { margin-block: 18px 10px; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .gr__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; gap: 4px 14px; margin: 0 0 18px; padding: 0; }
+  .gr__tabs button { align-items: center; font-size: 14px; }
+}

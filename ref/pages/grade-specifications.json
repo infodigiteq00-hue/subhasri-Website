@@ -1,0 +1,80 @@
+{
+  "source": "RGB of all grades(02-12-2026).xlsx",
+  "sections": [
+    {
+      "id": "universal",
+      "title": "Universal",
+      "applications": {"Inks": ["Water-based", "Gravure PU", "Gravure vinyl", "Gravure NC", "Oil-based"], "Paint": ["Water-based", "Alkyd", "Alkyd melamine"], "Plastics": ["LDPE", "PVC", "Fibre"], "Textile": ["DEG"]},
+      "grades": [
+        {"name": "Green 2525", "index": "G7", "masstone": [0, 141.91, 93.83], "tint": [0, 171.1, 145.19], "ratings": ["R", "R", "S", "NS", "R", "S", "S", "R", "R", "R", "NS", "R"], "remarks": "Middle shade for Universal application"},
+        {"name": "Green 2501IL", "index": "G7", "masstone": [0, 151.12, 101.17], "tint": [0, 186.99, 157.24], "ratings": ["R", "R", "R", "S", "R", "R", "R", "S", "NS", "S", "NS", "S"], "remarks": "Yellower, brighter shade for Inks & Coatings"},
+        {"name": "Green 2601", "index": "G36", "masstone": [0, 173, 98], "tint": [80, 203, 159], "ratings": ["S", "NS", "NS", "NS", "NS", "S", "R", "R", "S", "S", "NS", "S"], "remarks": "Highly Yellowish suitable for Coatings"},
+        {"name": "Blue 9011", "index": "B15:3", "masstone": [0, 105, 147.11], "tint": [0, 158.43, 186.76], "ratings": ["R", "NS", "NS", "NS", "S", "R", "S", "S", "NS", "NS", "NS", "R"], "remarks": "Reddish shade with low viscosity for inks & coatings"},
+        {"name": "Blue 9080C", "index": "B15:3", "masstone": [0, 133.12, 163.22], "tint": [0, 164.25, 193.56], "ratings": ["R", "NS", "NS", "NS", "NS", "R", "R", "NS", "NS", "NS", "NS", "R"], "remarks": "Good dispersion & Flow properties for coating & W/B application"},
+        {"name": "Blue 9008", "index": "B15:3", "masstone": [0, 132.88, 164.73], "tint": [0, 163.42, 194.65], "ratings": ["R", "NS", "NS", "NS", "NS", "R", "R", "NS", "NS", "NS", "NS", "R"], "remarks": "Good dispersion & Flow properties for coating & W/B application"},
+        {"name": "Blue 9004", "index": "B15:3", "masstone": [0, 110.15, 158.77], "tint": [0, 159.36, 200.17], "ratings": ["NS", "R", "R", "R", "NS", "NS", "S", "S", "NS", "NS", "NS", "NS"], "remarks": "Good dispersion & Flow properties suitabe for S/B Ink & Paint"},
+        {"name": "Blue 8002", "index": "B15:0", "masstone": [0, 105, 159.47], "tint": [0, 136.68, 179.4], "ratings": ["R", "NS", "NS", "NS", "S", "R", "S", "NS", "R", "R", "NS", "R"], "remarks": "Highly reddish shade for W/B applications, rubber & plastics"},
+        {"name": "Blue 8013", "index": "B15:1", "masstone": [0, 100.35, 149.35], "tint": [0, 133.53, 173.44], "ratings": ["R", "NS", "NS", "NS", "NS", "R", "R", "R", "NS", "NS", "NS", "R"], "remarks": "Redder shade Suitable for Coatings"}
+      ]
+    },
+    {
+      "id": "paint-textile",
+      "title": "Paint & Textile",
+      "applications": {"Paint": ["Water-based", "Alkyd", "Alkyd melamine"]},
+      "grades": [
+        {"name": "Green 2525", "index": "G7", "masstone": [0, 141.91, 93.83], "tint": [0, 171.1, 145.19], "ratings": ["S", "S", "R"], "remarks": "Middle shade for Universal application"},
+        {"name": "Green 2501IL", "index": "G7", "masstone": [0, 151.12, 101.17], "tint": [0, 186.99, 157.24], "ratings": ["R", "R", "S"], "remarks": "Yellower, brighter shade for Inks & Coatings"},
+        {"name": "Green 2504", "index": "G7", "masstone": [0, 143, 94.02], "tint": [0, 173.17, 146.22], "ratings": ["S", "NS", "S"], "remarks": "Good strength & dispersibility for Plastics"},
+        {"name": "Green 2528", "index": "G7", "masstone": [0, 149, 107], "tint": [21, 189, 167], "ratings": ["R", "NS", "NS"], "remarks": "For High loading W/B inks, coatings & textiles"},
+        {"name": "Green 2601", "index": "G36", "masstone": [0, 173, 98], "tint": [80, 203, 159], "ratings": ["S", "R", "R"], "remarks": "Highly Yellowish suitable for Coatings"},
+        {"name": "Blue 9011", "index": "B15:3", "masstone": [0, 105, 147.11], "tint": [0, 158.43, 186.76], "ratings": ["R", "S", "S"], "remarks": "Reddish shade with low viscosity for inks & coatings"},
+        {"name": "Blue 9080C", "index": "B15:3", "masstone": [0, 133.12, 163.22], "tint": [0, 164.25, 193.56], "ratings": ["R", "R", "NS"], "remarks": "Good dispersion & Flow properties for coating & W/B application"},
+        {"name": "Blue 9006", "index": "B15:3", "masstone": [0, 99, 153], "tint": [0, 154, 200], "ratings": ["NS", "R", "S"], "remarks": "Greener shade for S/B ink/Paint & Offset applications"},
+        {"name": "Blue 9004", "index": "B15:3", "masstone": [0, 110.15, 158.77], "tint": [0, 159.36, 200.17], "ratings": ["NS", "S", "S"], "remarks": "Good dispersion & Flow properties suitabe for S/B Ink & Paint"},
+        {"name": "Blue 9007", "index": "B15:3", "masstone": [0, 102, 156], "tint": [0, 158, 202], "ratings": ["S", "S", "R"], "remarks": "Highly Greenish shade suiable for S/B ink & Paint"},
+        {"name": "Blue 9002C", "index": "B15:4", "masstone": [0, 108, 176], "tint": [0, 150, 198], "ratings": ["NS", "R", "R"], "remarks": "Good Gloss with low viscosity for Ink & coating"},
+        {"name": "Blue 8002", "index": "B15:0", "masstone": [0, 105, 159.47], "tint": [0, 136.68, 179.4], "ratings": ["R", "S", "NS"], "remarks": "Highly reddish shade for W/B applications, rubber & plastics"},
+        {"name": "Blue 8013", "index": "B15:1", "masstone": [0, 100.35, 149.35], "tint": [0, 133.53, 173.44], "ratings": ["R", "R", "R"], "remarks": "Redder shade Suitable for Coatings"},
+        {"name": "Blue 8012", "index": "B15:2", "masstone": [0, 114.39, 162.79], "tint": [0.6, 156, 188.47], "ratings": ["S", "R", "R"], "remarks": "Greener shade Suitable for S/B Paint"}
+      ]
+    },
+    {
+      "id": "inks",
+      "title": "Inks",
+      "applications": {"Inks": ["Water-based", "Gravure PU", "Gravure vinyl", "Gravure NC", "Oil-based"]},
+      "grades": [
+        {"name": "Green 2525", "index": "G7", "masstone": [0, 141.91, 93.83], "tint": [0, 171.1, 145.19], "ratings": ["R", "R", "S", "NS", "R"], "remarks": "Middle shade for Universal application"},
+        {"name": "Green 2501IL", "index": "G7", "masstone": [0, 151.12, 101.17], "tint": [0, 186.99, 157.24], "ratings": ["R", "R", "R", "S", "R"], "remarks": "Yellower, brighter shade for Inks & Coatings"},
+        {"name": "Green 2508I", "index": "G7", "masstone": [0, 141, 103], "tint": [6, 188, 167], "ratings": ["NS", "NS", "NS", "R", "NS"], "remarks": "Yellower shade recommended for NC Inks"},
+        {"name": "Green 2528", "index": "G7", "masstone": [0, 149, 107], "tint": [21, 189, 167], "ratings": ["S", "NS", "NS", "NS", "NS"], "remarks": "For High loading W/B inks, coatings & textiles"},
+        {"name": "Green 2601", "index": "G36", "masstone": [0, 173, 98], "tint": [80, 203, 159], "ratings": ["S", "NS", "NS", "NS", "NS"], "remarks": "Highly Yellowish suitable for Coatings"},
+        {"name": "Blue 9002", "index": "B15:4", "masstone": [0, 108, 176], "tint": [0, 150, 198], "ratings": ["NS", "R", "S", "R", "NS"], "remarks": "Bright shade with low viscosity for inks & coatings"},
+        {"name": "Blue 9011", "index": "B15:3", "masstone": [0, 105, 147.11], "tint": [0, 158.43, 186.76], "ratings": ["R", "NS", "NS", "NS", "S"], "remarks": "Reddish shade with low viscosity for inks & coatings"},
+        {"name": "Blue 9080L", "index": "B15:3", "masstone": [0, 133.12, 163.22], "tint": [0, 164.25, 193.56], "ratings": ["R", "NS", "NS", "NS", "NS"], "remarks": "Good dispersion & Flow properties for ink & W/B coatings"},
+        {"name": "Blue 9006", "index": "B15:3", "masstone": [0, 99, 153], "tint": [0, 154, 200], "ratings": ["NS", "NS", "NS", "NS", "R"], "remarks": "Greener shade for S/B ink/Paint & Offset applications"},
+        {"name": "Blue 9004", "index": "B15:3", "masstone": [0, 110.15, 158.77], "tint": [0, 159.36, 200.17], "ratings": ["NS", "R", "R", "R", "NS"], "remarks": "Good dispersion & Flow properties suitabe for S/B Ink & Paint"},
+        {"name": "Blue 9013", "index": "B15:3", "masstone": [0, 109.45, 160.12], "tint": [0, 160.1, 201.5], "ratings": ["NS", "R", "R", "R", "NS"], "remarks": "Good dispersion & Flow properties suitabe for S/B Ink & Paint"},
+        {"name": "Blue 8002", "index": "B15:0", "masstone": [0, 105, 159.47], "tint": [0, 136.68, 179.4], "ratings": ["R", "NS", "NS", "NS", "S"], "remarks": "Highly reddish shade for W/B applications, rubber & plastics"},
+        {"name": "Blue 8013", "index": "B15:1", "masstone": [0, 100.35, 149.35], "tint": [0, 133.53, 173.44], "ratings": ["R", "NS", "NS", "NS", "NS"], "remarks": "Redder shade Suitable for Coatings"},
+        {"name": "Blue 8012", "index": "B15:2", "masstone": [0, 114.39, 162.79], "tint": [0.6, 156, 188.47], "ratings": ["NS", "NS", "NS", "NS", "NS"], "remarks": "Greener shade Suitable for S/B Paint"}
+      ]
+    },
+    {
+      "id": "plastics",
+      "title": "Plastics",
+      "applications": {"Plastics": ["LDPE", "PVC", "Fibre"]},
+      "grades": [
+        {"name": "Green 2525", "index": "G7", "masstone": [0, 141.91, 93.83], "tint": [0, 171.1, 145.19], "ratings": ["R", "R", "NS"], "remarks": "Middle shade for Universal application"},
+        {"name": "Green 2504", "index": "G7", "masstone": [0, 143, 94.02], "tint": [0, 173.17, 146.22], "ratings": ["R", "R", "NS"], "remarks": "Good strength & dispersibility for Plastics"},
+        {"name": "Green 2501IF", "index": "G7", "masstone": [0, 144.9, 94.27], "tint": [0, 174.5, 147.1], "ratings": ["R", "R", "R"], "remarks": "Highly Greenish with good strength for Fibre & Plastics"},
+        {"name": "Green 2601", "index": "G36", "masstone": [0, 173, 98], "tint": [80, 203, 159], "ratings": ["S", "S", "NS"], "remarks": "Highly Yellowish suitable for Coatings"},
+        {"name": "Green 2601K", "index": "G36", "masstone": [0, 170, 106], "tint": [31, 187, 170], "ratings": ["R", "R", "NS"], "remarks": "Highly Yellowish suitable for Plastics"},
+        {"name": "Blue 9080P", "index": "B15:3", "masstone": [0, 144.88, 161.2], "tint": [0, 165.79, 195.01], "ratings": ["R", "R", "R"], "remarks": "Brighter shade with Low filter value for Fiber, Plastics & Master batches"},
+        {"name": "Blue 9003F", "index": "B15:3", "masstone": [0, 146.88, 165.33], "tint": [0, 166.72, 198.54], "ratings": ["R", "R", "R"], "remarks": "Brighter shade with Low filter value for Fiber, Plastics & Master batches"},
+        {"name": "Blue 8002K", "index": "B15:0", "masstone": [0, 105, 159.47], "tint": [0, 136.68, 179.4], "ratings": ["R", "R", "NS"], "remarks": "Highly reddish shade for W/B applications, rubber & plastics"},
+        {"name": "Blue 8013K", "index": "B15:1", "masstone": [0, 102.3, 150.4], "tint": [0, 130.2, 170.35], "ratings": ["R", "R", "NS"], "remarks": "Redder shade Suitable for Plastics & Rubber"},
+        {"name": "Blue 8011F", "index": "B15:1", "masstone": [0, 103.45, 155.3], "tint": [0, 132.02, 174.6], "ratings": ["R", "R", "R"], "remarks": "Redder shade Suitable for Fiber"}
+      ]
+    }
+  ]
+}

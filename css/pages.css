@@ -61,7 +61,17 @@ body.menu-open { overflow: hidden; }
 
 /* ── footer: five columns of the whole site ──────────── */
 .footer__cols--site { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); }
-.footer__certs { margin-top: 6px; font-size: 12.5px !important; color: var(--muted) !important; }
+.footer__certs { list-style: none; margin: 0; padding: 24px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 12px; }
+.footer__certs a { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 8px 4px; height: 100%; border-radius: 12px; text-align: center; color: var(--ink-2); font-size: 12.5px; line-height: 1.4; text-decoration: none; }
+.footer__certs a:hover { color: var(--blue); background: var(--bg-soft); }
+.footer__certs img { width: 56px; height: 56px; object-fit: contain; }
+.footer__mark { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--line-2); border-radius: 50%; font-size: 11px; font-weight: 600; letter-spacing: .025em; color: var(--ink); }
+.footer__mark--stars { color: #8a621b; font-size: 14px; }
+@media (max-width: 600px) {
+  .footer__certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__certs li:last-child { grid-column: 1 / -1; justify-self: center; }
+}
+#reach, #certificates, #policies { scroll-margin-top: 84px; }
 @media (max-width: 1000px) { .footer__cols--site { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .footer__cols--site { grid-template-columns: 1fr; } }
 

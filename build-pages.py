@@ -26,6 +26,7 @@ NAV = [
     ]),
     ('Customers', 'customers', [
         ('Products', 'products.html', 'The full phthalocyanine range'),
+        ('Grade specifications', 'products.html#grade-specifications', 'RGB values and suitability by application'),
         ('Colour Guide', 'colour-guide.html', 'Find the grade for your application'),
         ('Packaging', 'packaging.html', 'Clean, plastic-free valve bags'),
     ]),
@@ -106,9 +107,15 @@ def footer(home=False):
         <a href="mailto:dhananjay.s@subhasripigments.com">dhananjay.s@subhasripigments.com</a>
         <a href="tel:+912646221780">+91 (2646) 22 1780</a>
         <span>GIDC Estate, Ankleshwar 393 002, Gujarat, India</span>
-        <span class="footer__certs">ISO 9001 · ISO 14001 · Three Star Export House · EcoVadis Bronze</span>
       </div>
     </div>
+    <ul class="footer__certs" aria-label="Certifications, registrations and ratings">
+      <li><a href="why-subhasri.html#reach"><b class="footer__mark" aria-hidden="true">REACH</b><span>REACH registered</span></a></li>
+      <li><a href="policy-certification.html#certificates"><img src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="56" height="56" loading="lazy"><span>EcoVadis Bronze</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO</b><span>ISO 9001 &amp; 14001</span></a></li>
+      <li><a href="policy-certification.html#policies"><b class="footer__mark" aria-hidden="true">QEMS</b><span>Quality &amp; environmental management</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark footer__mark--stars" aria-hidden="true">★★★</b><span>Three Star Export House</span></a></li>
+    </ul>
     <div class="footer__base">
       <span>© <span data-year>2026</span> Subhasri Pigments Pvt Ltd</span>
       {credit}
@@ -153,8 +160,10 @@ def build():
         current_href = slug + '.html'
         for key, val in gen.items():
             content = content.replace('{{' + key + '}}', val)
-        css = f'<link rel="stylesheet" href="css/pages/{slug}.css?v={V}">' if os.path.exists(os.path.join(ROOT, 'css', 'pages', slug + '.css')) else ''
-        js = f'<script src="js/pages/{slug}.js?v={V}"></script>' if os.path.exists(os.path.join(ROOT, 'js', 'pages', slug + '.js')) else ''
+        css_version = {'products': '77', 'packaging': '75'}.get(slug, V)
+        css = f'<link rel="stylesheet" href="css/pages/{slug}.css?v={css_version}">' if os.path.exists(os.path.join(ROOT, 'css', 'pages', slug + '.css')) else ''
+        js_version = '75' if slug == 'products' else V
+        js = f'<script src="js/pages/{slug}.js?v={js_version}"></script>' if os.path.exists(os.path.join(ROOT, 'js', 'pages', slug + '.js')) else ''
         body_attrs = ' data-hero="dark"' if meta.get('header') == 'dark' else ''
         out = (layout.replace('{{title}}', html.escape(meta.get('title', slug)))
                .replace('{{description}}', html.escape(meta.get('description', '')))
