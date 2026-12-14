@@ -46,6 +46,16 @@
       glideTo(prods[i]);
     });
   });
+  // the little dishes under each blue jump to that form's section
+  Array.prototype.forEach.call(root.querySelectorAll('.shades a'), function (a) {
+    a.addEventListener('click', function (e) {
+      var t = root.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('href'));
+      glideTo(t);
+    });
+  });
   // arriving with #pg7 (or similar) in the address glides there too
   if (location.hash) {
     var start = root.querySelector(location.hash.replace(/[^#\w-]/g, ''));

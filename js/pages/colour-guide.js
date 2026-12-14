@@ -24,6 +24,8 @@
   var subsOf = function (fam) { return Object.keys(grades[0][fam]); };
 
   function chips() {
+    var reset = document.querySelector('[data-reset]');
+    if (reset) reset.classList.toggle('is-armed', !!(state.sub || state.ci));
     subsEl.innerHTML = subsOf(state.family).map(function (s) {
       return '<button type="button" class="chip" data-sub="' + s + '" aria-pressed="' + (state.sub === s) + '">' + s + '</button>';
     }).join('');

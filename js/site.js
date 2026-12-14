@@ -25,6 +25,10 @@
   bar.setAttribute('aria-hidden', 'true');
   bar.innerHTML = '<i></i><span class="page-progress__label"><b></b><em></em></span>';
   document.body.appendChild(bar);
+  var cue = document.createElement('div');
+  cue.className = 'scroll-cue'; cue.setAttribute('aria-hidden', 'true');
+  cue.innerHTML = 'Keep scrolling<i></i>';
+  document.body.appendChild(cue);
   var fill = bar.firstChild, pTick = false;
   var label = bar.querySelector('.page-progress__label'), lName = label.querySelector('b'), lPct = label.querySelector('em');
   // each section's name: its data-progress, else its label or heading, kept short
@@ -45,6 +49,7 @@
     sections.forEach(function (s) { if (s.el.getBoundingClientRect().top <= mid) now = s.name; });
     if (lName.textContent !== now) lName.textContent = now;
     lPct.textContent = Math.round(k * 100) + '%';
+    cue.classList.toggle('is-done', k > 0.94);
   }
   window.addEventListener('scroll', function () { if (!pTick) { pTick = true; requestAnimationFrame(progress); } }, { passive: true });
   window.addEventListener('resize', progress);

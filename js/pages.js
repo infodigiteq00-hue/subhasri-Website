@@ -55,6 +55,9 @@
     lb.querySelector('.lb__next').addEventListener('click', function () { show(at + 1); });
     lb.querySelector('.lb__stage').addEventListener('click', function (e) { if (e.target === e.currentTarget) closeLightbox(); });
     lbImg.addEventListener('load', function () { lbImg.classList.remove('is-loading'); });
+    // click the picture to see it at full width and scroll through it; click again to fit
+    var stage = lb.querySelector('.lb__stage');
+    lbImg.addEventListener('click', function () { stage.classList.toggle('is-zoom'); stage.scrollTop = 0; });
     var sx = null;
     lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); sx = null; });
@@ -74,6 +77,7 @@
     at = (i + album.length) % album.length;
     var p = album[at];
     lbImg.classList.add('is-loading');
+    lb.querySelector('.lb__stage').classList.remove('is-zoom');
     lbImg.src = p.src; lbImg.alt = p.alt || '';
     lbCount.textContent = album.length > 1 ? (at + 1) + ' / ' + album.length : '';
     Array.prototype.forEach.call(lbStrip.children, function (b, j) { b.classList.toggle('is-on', j === at); if (j === at) b.scrollIntoView({ block: 'nearest', inline: 'center' }); });

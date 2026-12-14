@@ -64,28 +64,30 @@ TABLES = [
     ]),
 ]
 
-YES = '<i class="gl__y" aria-label="Yes">✓</i>'
-NO = '<i class="gl__n" aria-label="No">–</i>'
-
-
-def render():
+def render(colours=None):
+    """Tabs of application families; each grade is a card with its drawdown (masstone | tint)
+    on top and a plain ✓ / – list of where it works. colours: {grade code: (mass rgb, tint rgb)}."""
     esc = html.escape
+    colours = colours or {}
+    rgb = lambda c: 'rgb(%d,%d,%d)' % tuple(c)
     tabs, panels = [], []
     for i, (key, title, uses, rows) in enumerate(TABLES):
         on = i == 0
+        chips = ''.join(f'<i style="background:{rgb(colours[g][0])}"></i>' for _, g, _, _ in rows if g in colours)
         tabs.append(f'<button type="button" role="tab" id="gl-tab-{key}" aria-controls="gl-{key}" aria-selected="{str(on).lower()}"'
-                    f'{'' if on else ' tabindex="-1"'}>{esc(title)}<small>{len(rows)}</small></button>')
-        head = ''.join(f'<th scope="col" class="gl__use">{esc(u)}</th>' for u in uses)
-        body, last = [], None
+                    f'{"" if on else " tabindex=\"-1\""}><span class="gl__tabname">{esc(title)}<small>{len(rows)} grades</small></span>'
+                    f'<span class="gl__chips" aria-hidden="true">{chips}</span></button>')
+        cards = []
         for ci, grade, text, marks in rows:
-            first = ci != last
-            last = ci
-            cells = ''.join(f'<td class="gl__use" data-use="{esc(u)}">{YES if m == "Y" else NO}</td>' for u, m in zip(uses, marks))
-            body.append(f'<tr{' class="gl__first"' if first else ''} style="--tone:{TONE[ci]}">'
-                        f'<td class="gl__ci">{CI[ci] if first else ""}</td>'
-                        f'<th scope="row" class="gl__grade"><span>{CI[ci]}</span>{esc(grade)}</th>'
-                        f'<td class="gl__text">{esc(text)}</td>{cells}</tr>')
+            m, t = colours.get(grade, (None, None))
+            sw = (f'<div class="gc__swatch" style="--m:{rgb(m)};--t:{rgb(t)}" aria-hidden="true"><span>Masstone</span><span>Tint</span></div>'
+                  if m else f'<div class="gc__swatch gc__swatch--plain" style="--m:{TONE[ci]};--t:{TONE[ci]}55" aria-hidden="true"></div>')
+            uses_html = ''.join(f'<li class="{"is-y" if mk == "Y" else "is-n"}"><b aria-hidden="true">{"✓" if mk == "Y" else "–"}</b>{esc(u)}'
+                                f'<span class="visually-hidden">: {"suitable" if mk == "Y" else "not recommended"}</span></li>'
+                                for u, mk in zip(uses, marks))
+            cards.append(f'<article class="gc" style="--tone:{TONE[ci]}">{sw}<div class="gc__body">'
+                         f'<p class="gc__ci">Pigment {CI[ci]}</p><h3>{"Blue" if ci.startswith("B") else "Green"} {esc(grade)}</h3>'
+                         f'<p class="gc__text">{esc(text)}</p><ul class="gc__uses" aria-label="Where it works">{uses_html}</ul></div></article>')
         panels.append(f'<div class="gl__panel" role="tabpanel" id="gl-{key}" aria-labelledby="gl-tab-{key}"{"" if on else " hidden"}>'
-                      f'<table class="gl__table"><thead><tr><th scope="col">Colour index</th><th scope="col">Grade</th>'
-                      f'<th scope="col">Description &amp; key features</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
+                      f'<div class="gl__grid">{"".join(cards)}</div></div>')
     return (f'<div class="gl__tabs" role="tablist" aria-label="Application">{"".join(tabs)}</div>' + ''.join(panels))

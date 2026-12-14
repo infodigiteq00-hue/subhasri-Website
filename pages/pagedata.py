@@ -217,6 +217,11 @@ def blocks(root):
     # old colour guide had the grade, from colour-guide.json
     import gradelist
     measured = {g['colour_name'].split()[-1]: g for g in grades}
+    # the 2 Dec 2026 RGB sheet (grade-specifications.json) wins over the old colour guide
+    for sec in json.load(open(os.path.join(root, 'ref', 'pages', 'grade-specifications.json')))['sections']:
+        for g in sec['grades']:
+            (mr, mg, mb), (tr, tg, tb) = g['masstone'], g['tint']
+            measured[g['name'].split()[-1]] = {'masstone_r': mr, 'masstone_g': mg, 'masstone_b': mb, 'tt_r': tr, 'tt_g': tg, 'tt_b': tb}
     num = lambda v: round(float(v or 0))
     clean, seen = [], {}
     for fam, _, uses, rows in gradelist.TABLES:
@@ -267,6 +272,6 @@ def blocks(root):
         rows.append(f'{int(bits, 2):0{W // 4}x}')
     b['world_dots'] = f'data-w="{W}" data-h="{H}" data-lat0="{LAT0}" data-lat1="{LAT1}" data-rows="{",".join(rows)}"'
     import grade_specs
-    b['grade_list'] = gradelist.render()
+    b['grade_list'] = gradelist.render({g['name'].split()[-1]: (g['mass'], g['tint']) for g in clean})
     b['grade_specs'] = grade_specs.render(root)
     return b

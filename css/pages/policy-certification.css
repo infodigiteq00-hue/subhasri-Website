@@ -36,7 +36,7 @@
 .hall .eyebrow { color: rgba(255, 255, 255, .55); }
 .hall__head { display: grid; gap: 14px; margin-bottom: clamp(50px, 7vw, 90px); }
 .hall__head p { color: rgba(255, 255, 255, .6); }
-.wall { display: grid; grid-template-columns: 1.05fr 1.5fr .85fr .85fr; gap: clamp(20px, 3vw, 44px); align-items: end; }
+.wall { display: grid; grid-template-columns: 1fr 1fr 1.45fr .8fr .8fr; gap: clamp(20px, 3vw, 44px); align-items: end; }
 .frame { position: relative; margin: 0; display: grid; justify-items: center; gap: 22px; }
 .frame__light { position: absolute; left: 50%; top: -90px; width: 150%; height: calc(100% + 60px); transform: translateX(-50%); background: radial-gradient(50% 60% at 50% 0%, rgba(255, 236, 196, .22), transparent 70%); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); opacity: .55; transition: opacity .5s; pointer-events: none; }
 .frame:hover .frame__light, .frame:focus-within .frame__light { opacity: 1; }

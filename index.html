@@ -10,9 +10,9 @@
 <!-- fonts load without holding up the first paint -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=64">
-<link rel="stylesheet" href="css/pages.css?v=75">
-<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/site.css?v=80">
+<link rel="stylesheet" href="css/pages.css?v=80">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
 <!-- the globe's textures start downloading with the page, not after the script -->
 <link rel="modulepreload" href="js/pigment-globe.min.js?v=62">
 <link rel="preload" as="image" href="assets/earth/earth-day.jpg">
@@ -60,13 +60,25 @@
       <div class="pig__text">
         <span class="eyebrow">01 · Phthalocyanine blues</span>
         <h2 id="blue-title">Blue pigments</h2>
-        <p>Beta-form copper phthalocyanine blues with a clean, green shade, for aqueous and solvent inks, paints, plastic fibre and masterbatch.</p>
-        <ul class="pig__list">
-          <li><span>Pigment Blue 15:3</span><span>Green-shade blue</span></li>
-          <li><span>Pigment Blue 15:4</span><span>NC grade, excellent flow</span></li>
-          <li><span>CPC crude</span><span>Copper phthalocyanine</span></li>
-          <li><span>Activated crude</span><span>For publication inks</span></li>
-        </ul>
+        <p>The full Pigment Blue 15 family, in both crystal forms: reddish alpha blues and greenish beta blues, for inks, paints, plastics, fibre and masterbatch.</p>
+        <div class="pig__forms">
+          <div class="pig__form">
+            <p class="pig__sub"><b>Alpha</b> reddish blue</p>
+            <ul class="pig__list">
+              <li><a href="products.html#pb15-0"><span>Pigment Blue 15:0</span><span>Highly reddish blue</span></a></li>
+              <li><a href="products.html#pb15-1"><span>Pigment Blue 15:1</span><span>Redder, stabilised</span></a></li>
+              <li><a href="products.html#pb15-2"><span>Pigment Blue 15:2</span><span>Non-flocculating, for coatings</span></a></li>
+            </ul>
+          </div>
+          <div class="pig__form">
+            <p class="pig__sub"><b>Beta</b> greenish blue</p>
+            <ul class="pig__list">
+              <li><a href="products.html#pb15-3"><span>Pigment Blue 15:3</span><span>Green-shade blue</span></a></li>
+              <li><a href="products.html#pb15-4"><span>Pigment Blue 15:4</span><span>NC grade, excellent flow</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="pig__also">Also made here: <a href="products.html#cpc">CPC crude</a> and <a href="products.html#activated">activated crude</a>.</p>
       </div>
       <div class="pig__slot" data-pile="blue" aria-hidden="true"><div class="pig__earth"></div></div>
     </div>
@@ -81,8 +93,8 @@
         <h2 id="green-title">Green pigments</h2>
         <p>Chlorinated and brominated phthalocyanine greens: brilliant, clean shades with excellent fastness, among the most stable organic pigments.</p>
         <ul class="pig__list">
-          <li><span>Pigment Green 7</span><span>Brilliant, clean green</span></li>
-          <li><span>Pigment Green 36</span><span>Bright yellowish green</span></li>
+          <li><a href="products.html#pg7"><span>Pigment Green 7</span><span>Brilliant, clean bluish green</span></a></li>
+          <li><a href="products.html#pg36"><span>Pigment Green 36</span><span>Bright yellowish green</span></a></li>
         </ul>
       </div>
     </div>
@@ -90,14 +102,15 @@
 
   <!-- 5 · the range -->
   <section class="range" data-progress="Products" id="range" aria-labelledby="range-title">
+   <div class="range__pin">
     <div class="wrap">
       <div class="range__bar">
         <div>
           <span class="eyebrow">The range</span>
-          <h2 id="range-title">Seven products, one chemistry.</h2>
+          <h2 id="range-title">Eleven products, one chemistry.</h2>
         </div>
         <div class="range__nav">
-          <span class="range__count" data-count aria-live="polite">04 / 07</span>
+          <span class="range__count" data-count aria-live="polite">01 / 11</span>
           <button class="round" type="button" data-prev aria-label="Previous product"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
           <button class="round" type="button" data-next aria-label="Next product"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         </div>
@@ -106,18 +119,78 @@
 
     <div class="range__stage">
       <ul class="range__track" data-track>
+        <li class="pcard" style="--tone:#4a35b8">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/pb15-0.webp" alt="Pigment Blue 15:0 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment Blue<br>15:0</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">C.I. 74160 · alpha</span>
+              <h3>Pigment Blue 15:0</h3>
+              <p>The reddest of our blues: alpha copper phthalocyanine with good dispersion, for water-based inks and coatings, rubber and plastics.</p>
+              <ul class="chips"><li>Water-based ink</li><li>Coatings</li><li>Plastics</li><li>Rubber</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Blue 15:0 / 15:1 / 15:2">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#2f4fc4">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/pb15-1.webp" alt="Pigment Blue 15:1 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment Blue<br>15:1</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">C.I. 74160 · alpha, stabilised</span>
+              <h3>Pigment Blue 15:1</h3>
+              <p>A redder blue, surface-treated so the alpha form stays stable. For coatings, plastics, rubber and fibre.</p>
+              <ul class="chips"><li>Coatings</li><li>Plastics</li><li>Rubber</li><li>Fibre</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Blue 15:0 / 15:1 / 15:2">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#3b3fa8">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/pb15-2.webp" alt="Pigment Blue 15:2 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment Blue<br>15:2</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">C.I. 74160 · alpha, NCNF</span>
+              <h3>Pigment Blue 15:2</h3>
+              <p>Non-crystallising, non-flocculating alpha blue with good solvent stability, for solvent-based industrial and automotive coatings.</p>
+              <ul class="chips"><li>Industrial coatings</li><li>Automotive</li><li>Solvent paint</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Blue 15:0 / 15:1 / 15:2">Request a sample →</a>
+            </div>
+          </div>
+        </li>
+        <li class="pcard" style="--tone:#1d5fb8">
+          <div class="pcard__inner">
+            <div class="pcard__face pcard__front">
+              <img src="assets/products/pb15-3.webp" alt="Pigment Blue 15:3 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment Blue<br>15:3</h3>
+            </div>
+            <div class="pcard__face pcard__back">
+              <span class="pcard__ci">C.I. 74160 · beta</span>
+              <h3>Pigment Blue 15:3</h3>
+              <p>The green-shade beta blue and our widest range, with grades for water and solvent inks, offset, paint, plastics, fibre and masterbatch.</p>
+              <ul class="chips"><li>Ink</li><li>Offset</li><li>Paint</li><li>Plastics</li><li>Fibre</li><li>Masterbatch</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Blue 15:3 / 15:4">Request a sample →</a>
+            </div>
+          </div>
+        </li>
         <li class="pcard" style="--tone:#3d6ce0">
           <div class="pcard__inner">
             <div class="pcard__face pcard__front">
-              <img src="assets/products/pb15.webp?v=2" alt="Pigment Blue 15:4 powder in a glass dish" width="520" height="520" loading="lazy">
-              <h3>Pigment Blue<br>15:0 – 15:4</h3>
+              <img src="assets/products/pb15-4.webp" alt="Pigment Blue 15:4 powder in a glass dish" width="520" height="520" loading="lazy">
+              <h3>Pigment Blue<br>15:4</h3>
             </div>
             <div class="pcard__face pcard__back">
-              <span class="pcard__ci">C.I. 74160</span>
-              <h3>Pigment Blue 15:0 – 15:4</h3>
-              <p>Copper phthalocyanine blue, from the reddish alpha forms (15:0–15:2) to the greener beta forms (15:3, 15:4). 15:4 is the NC grade, with excellent flow and thixotropy for nitrocellulose, polyamide and polyurethane inks.</p>
-              <ul class="chips"><li>Aqueous ink</li><li>Solvent ink</li><li>Paint</li><li>Fibre</li><li>Masterbatch</li></ul>
-              <a class="pcard__cta" href="#contact" data-sample="Pigment Blue 15">Request a sample →</a>
+              <span class="pcard__ci">C.I. 74160 · beta, NCNF</span>
+              <h3>Pigment Blue 15:4</h3>
+              <p>The NC version of 15:3: bright and glossy, with excellent flow and low viscosity for nitrocellulose, polyamide and polyurethane inks.</p>
+              <ul class="chips"><li>NC ink</li><li>PU ink</li><li>Coatings</li></ul>
+              <a class="pcard__cta" href="#contact" data-sample="Pigment Blue 15:3 / 15:4">Request a sample →</a>
             </div>
           </div>
         </li>
@@ -151,7 +224,7 @@
             </div>
           </div>
         </li>
-        <li class="pcard" style="--tone:#2c3fb8" data-start>
+        <li class="pcard" style="--tone:#2c3fb8">
           <div class="pcard__inner">
             <div class="pcard__face pcard__front">
               <img src="assets/products/cpc.webp" alt="Copper phthalocyanine crude powder in a glass dish" width="520" height="520" loading="lazy">
@@ -213,7 +286,24 @@
         </li>
       </ul>
     </div>
-    <p class="range__hint">Hover a card to flip it · drag or use the arrows to browse</p>
+    <p class="range__hint">Keep scrolling to move through the range · hover a card to flip it</p>
+   </div>
+  </section>
+
+  <!-- 5b · the marks, big and bright, sliding with the scroll -->
+  <section class="marks" data-progress="Certified" aria-labelledby="marks-title">
+    <div class="wrap marks__head">
+      <h2 id="marks-title">Registered, certified and rated.</h2>
+      <a href="policy-certification.html#certificates">See every certificate →</a>
+    </div>
+    <ul class="marks__row" data-marks>
+      <li><a href="why-subhasri.html#reach"><b class="marks__seal">REACH</b><span><strong>REACH registered</strong><small>For export to the European Union</small></span></a></li>
+      <li><a href="policy-certification.html#certificates"><img src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="640" height="638" loading="lazy"><span><strong>EcoVadis Bronze</strong><small>Top 35% of companies rated, 2025</small></span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="marks__seal">ISO<em>9001</em></b><span><strong>ISO 9001:2015</strong><small>Quality management · Bureau Veritas</small></span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="marks__seal">ISO<em>14001</em></b><span><strong>ISO 14001:2015</strong><small>Environmental management · Bureau Veritas</small></span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="marks__seal">ISO<em>45001</em></b><span><strong>ISO 45001:2018</strong><small>Occupational health &amp; safety · KVQA</small></span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="marks__seal marks__seal--stars">★★★</b><span><strong>Three Star Export House</strong><small>DGFT, Government of India</small></span></a></li>
+    </ul>
   </section>
 
   <!-- 6 · applications -->
@@ -247,6 +337,12 @@
               <div class="cdet__meta"><span>Bureau Veritas</span><span>No. IND.24.1173/IM/U</span><span>Valid to 29 Jun 2027</span></div>
             </article>
             <article class="cdet">
+              <span class="cdet__tag">Occupational health &amp; safety</span>
+              <h3>ISO 45001:2018</h3>
+              <p>Our occupational health and safety management system, certified for the manufacture and dispatch of copper phthalocyanine green and blue pigments.</p>
+              <div class="cdet__meta"><span>KVQA Assessment</span><span>No. KAOH202512011</span><span>Since December 2025</span></div>
+            </article>
+            <article class="cdet">
               <span class="cdet__tag">Government of India</span>
               <h3>Three Star Export House</h3>
               <p>Recognised by the Directorate General of Foreign Trade, Ministry of Commerce &amp; Industry, under the Foreign Trade Policy 2023.</p>
@@ -270,9 +366,10 @@
 
           <ol class="certs__steps">
             <li><button type="button" data-goto="0"><span>01</span>ISO 9001 &amp; 14001<i></i></button></li>
-            <li><button type="button" data-goto="1"><span>02</span>Export House<i></i></button></li>
-            <li><button type="button" data-goto="2"><span>03</span>EcoVadis 2025<i></i></button></li>
-            <li><button type="button" data-goto="3"><span>04</span>EcoVadis 2024<i></i></button></li>
+            <li><button type="button" data-goto="1"><span>02</span>ISO 45001<i></i></button></li>
+            <li><button type="button" data-goto="2"><span>03</span>Export House<i></i></button></li>
+            <li><button type="button" data-goto="3"><span>04</span>EcoVadis 2025<i></i></button></li>
+            <li><button type="button" data-goto="4"><span>05</span>EcoVadis 2024<i></i></button></li>
           </ol>
         </div>
 
@@ -280,7 +377,7 @@
           <div class="seal" aria-hidden="true">
             <svg class="seal__ring" viewBox="0 0 200 200">
               <defs><path id="seal-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-              <text><textPath href="#seal-ring">CERTIFIED · AUDITED · RECOGNISED · SINCE 2006 · </textPath></text>
+              <text><textPath href="#seal-ring">ISO 9001 · 14001 · 45001 · REACH · ECOVADIS · </textPath></text>
             </svg>
             <svg class="seal__core" viewBox="0 0 200 200">
               <defs><linearGradient id="seal-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26409a"/><stop offset=".55" stop-color="#1d6b72"/><stop offset="1" stop-color="#15893f"/></linearGradient></defs>
@@ -292,6 +389,10 @@
           <div class="deck" data-deck>
             <button class="sheet" type="button" data-src="assets/certs/iso-9001-14001.jpg" data-title="ISO 9001:2015 &amp; ISO 14001:2015" data-meta="Bureau Veritas Certification · Certificate IND.24.1173/IM/U · Valid until 29 June 2027" aria-label="ISO 9001 and ISO 14001 certificate">
               <span class="sheet__paper"><img src="assets/certs/iso-9001-14001-sm.webp" alt="" width="680" height="962" loading="lazy" decoding="async"></span>
+              <span class="sheet__foil"></span><span class="sheet__glare"></span>
+            </button>
+            <button class="sheet" type="button" data-src="assets/certs/iso-45001.jpg" data-title="ISO 45001:2018" data-meta="KVQA Assessment · Certificate KAOH202512011 · Occupational health &amp; safety" aria-label="ISO 45001 certificate, view">
+              <span class="sheet__paper"><img src="assets/certs/iso-45001-sm.webp" alt="" width="680" height="962" loading="lazy" decoding="async"></span>
               <span class="sheet__foil"></span><span class="sheet__glare"></span>
             </button>
             <button class="sheet sheet--wide" type="button" data-src="assets/certs/export-house.jpg" data-title="Three Star Export House" data-meta="Directorate General of Foreign Trade, Government of India · Valid 3 Oct 2023 – 31 Mar 2028" aria-label="Three Star Export House certificate">
@@ -328,13 +429,13 @@
         <div class="figure reveal"><b data-countup="35" data-prefix="Top " data-suffix="%">Top 35%</b><span>EcoVadis rating, 2025</span></div>
       </div>
       <div class="policies">
-        <button class="policy tilt reveal" type="button" data-cert data-src="assets/certs/quality-env-policy.jpg" data-title="Quality and Environmental Policy" data-meta="Subhasri Pigments Pvt Ltd · Ankleshwar">
-          <span class="policy__thumb"><img src="assets/certs/quality-env-policy-sm.webp" alt="" width="160" height="231" loading="lazy" decoding="async"></span>
+        <button class="policy tilt reveal" type="button" data-cert data-src="assets/certs/quality-env-policy.jpg" data-title="Quality and Environmental Policy" data-meta="Subhasri Pigments Pvt Ltd · Ankleshwar · Revision 03, January 2020">
+          <span class="policy__thumb"><img src="assets/certs/quality-env-policy-sm.webp" alt="" width="480" height="679" loading="lazy" decoding="async"></span>
           <span><span class="cert__title">Quality &amp; Environmental Policy</span><span class="cert__text">Our commitment to better products, compliance and cleaner production.</span></span>
           <span class="sheet__foil"></span>
         </button>
         <button class="policy tilt reveal" type="button" data-cert data-src="assets/certs/health-safety-policy.jpg" data-title="Health and Safety Policy" data-meta="Subhasri Pigments Pvt Ltd · GIDC, Ankleshwar">
-          <span class="policy__thumb"><img src="assets/certs/health-safety-policy-sm.webp" alt="" width="160" height="231" loading="lazy" decoding="async"></span>
+          <span class="policy__thumb"><img src="assets/certs/health-safety-policy-sm.webp" alt="" width="480" height="693" loading="lazy" decoding="async"></span>
           <span><span class="cert__title">Health &amp; Safety Policy</span><span class="cert__text">Safe work for employees, contractors and visitors across our plants.</span></span>
           <span class="sheet__foil"></span>
         </button>
@@ -389,6 +490,7 @@
         <div class="field"><label for="cb-phone">Phone</label><input id="cb-phone" name="phone" type="tel" autocomplete="tel" required></div>
         <fieldset class="field picks">
           <legend>Interested in</legend>
+          <label><input type="checkbox" name="product" value="Pigment Blue 15:0 / 15:1 / 15:2"><span>PB 15:0–15:2</span></label>
           <label><input type="checkbox" name="product" value="Pigment Blue 15:3 / 15:4"><span>PB 15:3 / 15:4</span></label>
           <label><input type="checkbox" name="product" value="Pigment Green 7"><span>PG 7</span></label>
           <label><input type="checkbox" name="product" value="Pigment Green 36"><span>PG 36</span></label>
@@ -422,7 +524,8 @@
     <ul class="footer__certs" aria-label="Certifications, registrations and ratings">
       <li><a href="why-subhasri.html#reach"><b class="footer__mark" aria-hidden="true">REACH</b><span>REACH registered</span></a></li>
       <li><a href="policy-certification.html#certificates"><img src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="56" height="56" loading="lazy"><span>EcoVadis Bronze</span></a></li>
-      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO</b><span>ISO 9001 &amp; 14001</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>9001</em><em>14001</em></b><span>ISO 9001 &amp; 14001</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>45001</em></b><span>ISO 45001 health &amp; safety</span></a></li>
       <li><a href="policy-certification.html#policies"><b class="footer__mark" aria-hidden="true">QEMS</b><span>Quality &amp; environmental management</span></a></li>
       <li><a href="policy-certification.html#certificates"><b class="footer__mark footer__mark--stars" aria-hidden="true">★★★</b><span>Three Star Export House</span></a></li>
     </ul>
@@ -435,10 +538,9 @@
 </footer>
 <!-- /site-footer -->
 
-<script src="js/site.js?v=63"></script>
+<script src="js/site.js?v=80"></script>
 <script src="js/nav.js?v=44"></script>
-<script src="js/ui.js?v=40"></script>
-<script src="js/story-snap.js?v=65"></script>
+<script src="js/ui.js?v=80"></script>
 <script src="js/callback.js?v=37"></script>
 <script src="js/ink.js?v=41"></script>
 <!-- js/pigment-globe.js bundled with Three.js and minified: run ./build.sh after editing it -->

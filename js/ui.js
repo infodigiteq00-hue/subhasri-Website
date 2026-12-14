@@ -70,8 +70,19 @@
     var stage = range.querySelector('.range__stage');
     var cards = Array.prototype.slice.call(range.querySelectorAll('.pcard'));
     var count = range.querySelector('[data-count]');
-    var n = cards.length;                                 // exactly 7 cards, no loop
-    var active = Math.max(0, cards.findIndex(function (c) { return c.hasAttribute('data-start'); }));   // CPC in the middle: 3 each side
+    var n = cards.length;                                 // no loop
+    var active = Math.max(0, cards.findIndex(function (c) { return c.hasAttribute('data-start'); }));
+    // scroll-driven: the section is tall and pinned; how far you have scrolled through it picks the card
+    var scrolly = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var meter = null;
+    if (scrolly) {
+      range.classList.add('is-scrolly');
+      range.style.setProperty('--steps', n - 1);
+      meter = document.createElement('div'); meter.className = 'range__meter'; meter.innerHTML = '<i></i>';
+      range.querySelector('.range__bar').after(meter); meter = meter.firstChild;
+    }
+    var span = function () { return range.offsetHeight - window.innerHeight; };
+    var topOf = function () { return range.getBoundingClientRect().top + window.scrollY; };
     var pad = function (v) { return (v < 10 ? '0' : '') + v; };
 
     var layout = function () {
@@ -91,7 +102,25 @@
       });
       count.textContent = pad(active + 1) + ' / ' + pad(n);
     };
-    var go = function (i) { active = clamp(i, 0, n - 1); layout(); };
+    var show = function (i) { active = clamp(i, 0, n - 1); layout(); };
+    // arrows, drag and keys move the page to that card's stretch, so scroll and cards stay in step
+    var go = function (i) {
+      i = clamp(i, 0, n - 1);
+      if (!scrolly) return show(i);
+      window.scrollTo({ top: topOf() + span() * (i / (n - 1)) + 2, behavior: 'smooth' });
+    };
+    if (scrolly) {
+      var tick = false;
+      var onScroll = function () {
+        tick = false;
+        var k = clamp((window.scrollY - topOf()) / span(), 0, 1);
+        meter.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+        var i = Math.round(k * (n - 1));
+        if (i !== active) show(i);
+      };
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      window.addEventListener('resize', onScroll);
+    }
     range.querySelector('[data-prev]').addEventListener('click', function () { go(active - 1); });
     range.querySelector('[data-next]').addEventListener('click', function () { go(active + 1); });
 
@@ -146,7 +175,7 @@
         var was = onScreen;
         onScreen = es[0].isIntersecting;
         // restart the clock when it comes into view, so the first card always gets its full time
-        if (onScreen && !was && !reducedMotion) { clearInterval(timer); timer = setInterval(advance, 3500); }
+        if (onScreen && !was && !reducedMotion && !scrolly) { clearInterval(timer); timer = setInterval(advance, 3500); }
       }, { threshold: 0.35 }).observe(stage);
     }
 
@@ -162,6 +191,7 @@
     var vTitle = viewer.querySelector('[data-viewer-title]');
     var vMeta = viewer.querySelector('[data-viewer-meta]');
     openViewer = function (el) {
+      viewer.classList.remove('is-zoom');
       vImg.src = el.dataset.src;
       vImg.alt = el.dataset.title;
       vTitle.textContent = el.dataset.title;
@@ -171,6 +201,7 @@
     document.querySelectorAll('[data-cert]').forEach(function (btn) {
       btn.addEventListener('click', function () { openViewer(btn); });
     });
+    vImg.addEventListener('click', function () { viewer.classList.toggle('is-zoom'); vImg.parentNode.scrollTop = 0; });
     viewer.querySelector('[data-close]').addEventListener('click', function () { viewer.close(); });
     viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });   // backdrop
   })();
@@ -178,6 +209,23 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ease = function (t) { return t * t * (3 - 2 * t); };
   var seg2 = function (v, a, b) { return clamp((v - a) / (b - a), 0, 1); };
+
+  /* ── the marks band: slides sideways while it crosses the screen ── */
+  var marks = document.querySelector('[data-marks]');
+  if (marks && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) (function () {
+    var band = marks.closest('.marks'), mTick = false;
+    var move = function () {
+      mTick = false;
+      if (window.innerWidth <= 760) { marks.style.removeProperty('--mx'); return; }
+      var r = band.getBoundingClientRect(), vh = window.innerHeight;
+      var k = clamp((vh - r.top) / (vh + r.height), 0, 1);           // 0 as it enters, 1 as it leaves
+      var extra = Math.max(0, marks.scrollWidth - document.documentElement.clientWidth);
+      marks.style.setProperty('--mx', (-extra * k).toFixed(1) + 'px');
+    };
+    window.addEventListener('scroll', function () { if (!mTick) { mTick = true; requestAnimationFrame(move); } }, { passive: true });
+    window.addEventListener('resize', move);
+    move();
+  })();
 
   /* ── certifications: a 3D deck, dealt by scroll ────────── */
   var certs = document.querySelector('.certs');

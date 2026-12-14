@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="css/site.css?v=74">
-<link rel="stylesheet" href="css/pages.css?v=75">
-<link rel="stylesheet" href="css/pages/company-profile.css?v=74">
-<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/site.css?v=80">
+<link rel="stylesheet" href="css/pages.css?v=80">
+<link rel="stylesheet" href="css/pages/company-profile.css?v=80">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
 </head>
 <body class="page page--company-profile" data-hero="dark">
 
@@ -64,25 +64,34 @@
   </div>
 </section>
 
+<!-- the people: two portraits, full height, names on the photos -->
+<section class="sec cp-leaders" aria-labelledby="leaders-title">
+  <div class="wrap">
+    <header class="cp-leaders__head"><span class="eyebrow">The people</span><h2 id="leaders-title" class="h-l">The faces behind Subhasri.</h2></header>
+    <div class="leaders">
+      <figure class="leader reveal">
+        <img src="assets/pages/company/ks.webp" alt="Mr. Krishnaswami Srivatsan at his desk" width="960" height="1200" loading="lazy">
+        <figcaption><span>Founder · since 1989</span><b>Mr. Krishnaswami Srivatsan</b><small>Chemical engineer, REC Trichy</small></figcaption>
+      </figure>
+      <figure class="leader reveal">
+        <img src="assets/pages/company/ds-full.webp" alt="Mr. Dhananjay Srivatsan at his desk" width="760" height="950" loading="lazy">
+        <figcaption><span>Subhasri Pigments</span><b>Mr. Dhananjay Srivatsan</b><a href="mailto:dhananjay.s@subhasripigments.com">dhananjay.s@subhasripigments.com</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec--soft cp-story" aria-labelledby="story-title">
   <div class="wrap cp-story__grid">
-    <div class="cp-people">
-    <aside class="founder reveal">
-      <figure class="founder__photo"><img src="assets/pages/company/ks-t.webp" srcset="assets/pages/company/ks-t.webp 480w, assets/pages/company/ks.webp 960w" sizes="(max-width: 1000px) 90vw, 360px" alt="Mr. Krishnaswami Srivatsan at his desk" width="480" height="600" loading="lazy"></figure>
-      <p class="founder__name">Mr. Krishnaswami Srivatsan</p>
-      <p class="founder__role">Founder · Chemical engineer, REC Trichy</p>
+    <aside class="founder founder--facts reveal">
+      <p class="founder__name">Subhasri at a glance</p>
       <dl class="founder__facts">
-        <div><dt>Founded</dt><dd>1989</dd></div>
+        <div><dt>Founded</dt><dd>1989, Ankleshwar</dd></div>
+        <div><dt>Founder</dt><dd>Mr. Krishnaswami Srivatsan</dd></div>
         <div><dt>Ownership</dt><dd>Privately held</dd></div>
         <div><dt>Status</dt><dd>Three Star Export House</dd></div>
       </dl>
     </aside>
-    <aside class="founder reveal">
-      <figure class="founder__photo"><img src="assets/pages/company/ds-full-t.webp" srcset="assets/pages/company/ds-full-t.webp 480w, assets/pages/company/ds-full.webp 760w" sizes="(max-width: 1000px) 90vw, 360px" alt="Mr. Dhananjay Srivatsan at his desk" width="480" height="600" loading="lazy"></figure>
-      <p class="founder__name">Mr. Dhananjay Srivatsan</p>
-      <p class="founder__role"><a href="mailto:dhananjay.s@subhasripigments.com">dhananjay.s@<wbr>subhasripigments.com</a></p>
-    </aside>
-    </div>
     <div class="cp-story__text">
       <span class="eyebrow">The company</span>
       <h2 id="story-title" class="h-l">Built by an engineer, run on <span class="grad">professional values.</span></h2>
@@ -138,7 +147,8 @@
     <ul class="footer__certs" aria-label="Certifications, registrations and ratings">
       <li><a href="why-subhasri.html#reach"><b class="footer__mark" aria-hidden="true">REACH</b><span>REACH registered</span></a></li>
       <li><a href="policy-certification.html#certificates"><img src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="56" height="56" loading="lazy"><span>EcoVadis Bronze</span></a></li>
-      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO</b><span>ISO 9001 &amp; 14001</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>9001</em><em>14001</em></b><span>ISO 9001 &amp; 14001</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>45001</em></b><span>ISO 45001 health &amp; safety</span></a></li>
       <li><a href="policy-certification.html#policies"><b class="footer__mark" aria-hidden="true">QEMS</b><span>Quality &amp; environmental management</span></a></li>
       <li><a href="policy-certification.html#certificates"><b class="footer__mark footer__mark--stars" aria-hidden="true">★★★</b><span>Three Star Export House</span></a></li>
     </ul>
@@ -151,9 +161,9 @@
 </footer>
 <!-- /site-footer -->
 
-<script src="js/site.js?v=74"></script>
-<script src="js/nav.js?v=74"></script>
-<script src="js/pages.js?v=74"></script>
-<script src="js/pages/company-profile.js?v=74"></script>
+<script src="js/site.js?v=80"></script>
+<script src="js/nav.js?v=80"></script>
+<script src="js/pages.js?v=80"></script>
+<script src="js/pages/company-profile.js?v=80"></script>
 </body>
 </html>

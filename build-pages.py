@@ -12,7 +12,7 @@ Run it after editing anything in pages/:   python3 build-pages.py
 import html, json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = '74'   # cache-busting version for css/js
+V = '80'   # cache-busting version for css/js
 
 # the site menu: (label, [(title, href, hint), ...]) or (label, href)
 NAV = [
@@ -112,7 +112,8 @@ def footer(home=False):
     <ul class="footer__certs" aria-label="Certifications, registrations and ratings">
       <li><a href="why-subhasri.html#reach"><b class="footer__mark" aria-hidden="true">REACH</b><span>REACH registered</span></a></li>
       <li><a href="policy-certification.html#certificates"><img src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="56" height="56" loading="lazy"><span>EcoVadis Bronze</span></a></li>
-      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO</b><span>ISO 9001 &amp; 14001</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>9001</em><em>14001</em></b><span>ISO 9001 &amp; 14001</span></a></li>
+      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>45001</em></b><span>ISO 45001 health &amp; safety</span></a></li>
       <li><a href="policy-certification.html#policies"><b class="footer__mark" aria-hidden="true">QEMS</b><span>Quality &amp; environmental management</span></a></li>
       <li><a href="policy-certification.html#certificates"><b class="footer__mark footer__mark--stars" aria-hidden="true">★★★</b><span>Three Star Export House</span></a></li>
     </ul>
@@ -160,9 +161,9 @@ def build():
         current_href = slug + '.html'
         for key, val in gen.items():
             content = content.replace('{{' + key + '}}', val)
-        css_version = {'products': '77', 'packaging': '75'}.get(slug, V)
+        css_version = V
         css = f'<link rel="stylesheet" href="css/pages/{slug}.css?v={css_version}">' if os.path.exists(os.path.join(ROOT, 'css', 'pages', slug + '.css')) else ''
-        js_version = '75' if slug == 'products' else V
+        js_version = V
         js = f'<script src="js/pages/{slug}.js?v={js_version}"></script>' if os.path.exists(os.path.join(ROOT, 'js', 'pages', slug + '.js')) else ''
         body_attrs = ' data-hero="dark"' if meta.get('header') == 'dark' else ''
         out = (layout.replace('{{title}}', html.escape(meta.get('title', slug)))

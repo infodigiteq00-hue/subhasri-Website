@@ -23,7 +23,11 @@
 .filters__foot { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--line); }
 .filters__count { margin-left: auto; color: var(--muted); font-size: 14px; }
 .filters__count b { color: var(--ink); font-weight: 500; font-size: 18px; }
-.filters__reset { border: 0; background: none; color: var(--blue); cursor: pointer; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.filters__reset { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: 1.5px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; font: 600 14px/1 var(--font); transition: background .2s, color .2s, border-color .2s; }
+.filters__reset svg { width: 15px; height: 15px; }
+.filters__reset:hover { background: var(--ink); color: #fff; }
+.filters__reset.is-armed { background: var(--blue); border-color: var(--blue); color: #fff; }
+.filters__reset.is-armed:hover { background: var(--ink); border-color: var(--ink); }
 .switch { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
 .switch input { position: absolute; opacity: 0; }
 .switch span { width: 40px; height: 24px; border-radius: 999px; background: var(--line-2); position: relative; transition: background .25s; }
@@ -36,12 +40,12 @@
 .grade { display: grid; grid-template-rows: auto 1fr; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--line); animation: cg-in .5s var(--ease) both; animation-delay: calc(var(--n, 0) * 35ms); }
 @keyframes cg-in { from { opacity: 0; transform: translateY(12px); } }
 .grade:hover .drawdown { transform: scale(1.02); }
-/* a drawdown: masstone on the left, tint on the right, with the ragged edge of a real one */
-.drawdown { position: relative; height: 130px; display: grid; grid-template-columns: 1fr 1fr; transition: transform .5s var(--ease); }
+/* a drawdown: masstone on the left, tint pulled across on the right */
+.drawdown { position: relative; height: 130px; display: block; background: linear-gradient(100deg, var(--m) 0 54%, var(--t) 54% 100%); transition: transform .5s var(--ease); }
+.drawdown b, .drawdown i { display: none; }
 .drawdown b, .drawdown i { position: relative; display: block; }
 .drawdown b { background: linear-gradient(180deg, rgba(255, 255, 255, .14), transparent 30%), var(--m); }
 .drawdown i { background: linear-gradient(180deg, rgba(255, 255, 255, .2), transparent 30%), var(--t); }
-.drawdown::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14px; background: #fff; -webkit-mask: radial-gradient(10px 8px at 10px 0, transparent 98%, #000) 0 0 / 20px 14px repeat-x; mask: radial-gradient(10px 8px at 10px 0, transparent 98%, #000) 0 0 / 20px 14px repeat-x; }
 .drawdown small { position: absolute; top: 10px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
 .drawdown small:first-of-type { left: 12px; } .drawdown small:last-of-type { right: 12px; color: rgba(13, 20, 36, .6); }
 .grade__body { display: grid; gap: 10px; align-content: start; padding: 16px 20px 20px; }
