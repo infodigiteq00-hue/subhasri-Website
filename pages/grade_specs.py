@@ -25,6 +25,24 @@ def rating_groups(applications, ratings):
                f'<dl>{"".join(items)}</dl></section>')
 
 
+def overview(applications, ratings):
+    """Recommended first, then suitable; what it is not suited for stays inside the detail."""
+    many = len(applications) > 1 and section_is_mixed(applications)
+    flat = [(group, label) for group, labels in applications.items() for label in labels]
+    out = []
+    for want in ('R', 'S'):
+        for (group, label), status in zip(flat, ratings):
+            if status == want:
+                text = f'{group} · {label}' if many else label
+                out.append(f'<li class="gr__chip gr__chip--{want.lower()}" title="{RATINGS[want]}">{escape(text)}'
+                           f'<span class="visually-hidden">: {RATINGS[want].lower()}</span></li>')
+    return f'<ul class="gr__overview" aria-label="Where it works">{"".join(out)}</ul>' if out else ''
+
+
+def section_is_mixed(applications):
+    return len(applications) > 1
+
+
 def grade_row(grade, section):
     preview = ''.join(f'<i style="background:{color(grade[key])}"></i>' for key, _ in MEASUREMENTS)
     values = []
@@ -38,6 +56,7 @@ def grade_row(grade, section):
         f'<details class="gr__grade" name="gr-{section["id"]}">'
         f'<summary><span class="gr__identity"><b>{escape(grade["name"])}</b>'
         f'<small>{CI[grade["index"]]}</small></span>'
+        f'{overview(section["applications"], grade["ratings"])}'
         f'<span class="gr__preview" aria-hidden="true">{preview}</span>'
         f'<span class="gr__toggle" aria-hidden="true"></span></summary>'
         f'<div class="gr__detail"><div class="gr__values">{"".join(values)}</div>'
@@ -59,5 +78,7 @@ def render(root):
         panels.append(f'<section class="gr__panel" id="gr-panel-{key}" role="tabpanel" aria-labelledby="gr-tab-{key}">'
                       f'<h3 class="gr__panel-title">{title}</h3>'
                       f'{"".join(grade_row(grade, section) for grade in grades)}</section>')
-    return (f'<div class="gl__tabs gr__tabs" role="tablist" aria-label="Grade applications" hidden>{"".join(tabs)}</div>'
+    legend = ('<p class="gr__legend"><span class="gr__chip gr__chip--r">Recommended</span>'
+              '<span class="gr__chip gr__chip--s">Suitable</span><span>Open a grade for its exact RGB values and full ratings.</span></p>')
+    return (legend + f'<div class="gl__tabs gr__tabs" role="tablist" aria-label="Grade applications" hidden>{"".join(tabs)}</div>'
             + ''.join(panels))

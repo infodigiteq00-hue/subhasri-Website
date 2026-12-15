@@ -6,6 +6,11 @@
   if (!dataEl) return;
   var grades = JSON.parse(dataEl.textContent);
   var rgb = function (c) { return 'rgb(' + c.join(',') + ')'; };
+  /* a paint chip: the colour, what it is, and its exact RGB from the grade sheet */
+  var chip = function (label, c, measured) {
+    return '<figure class="pchip"><i style="background:' + rgb(c) + '"></i><figcaption><b>' + label + '</b>' +
+      (measured ? '<span>' + c.join(' · ') + '</span>' : '<span class="pchip__na">Indicative colour</span>') + '</figcaption></figure>';
+  };
   var RATE = { Y: 'Suitable', N: 'Not recommended' };
   var CI_ORDER = ['B15:0', 'B15:1', 'B15:2', 'B15:3', 'B15:4', 'G7', 'G36'];
   var CI_NAME = { 'B15:0': 'PB 15:0', 'B15:1': 'PB 15:1', 'B15:2': 'PB 15:2', 'B15:3': 'PB 15:3', 'B15:4': 'PB 15:4', G7: 'PG 7', G36: 'PG 36' };
@@ -57,7 +62,7 @@
         return '<div' + (k === state.sub ? ' class="is-hit"' : '') + '><dt>' + k + '</dt><dd><i class="dot dot--' + cls + '"></i>' + RATE[v] + '</dd></div>';
       }).join('');
       return '<li class="grade" style="--n:' + i + '">' +
-        '<div class="drawdown" style="--m:' + rgb(g.mass) + ';--t:' + rgb(g.tint) + '" role="img" aria-label="' + g.name + ' masstone and tint"><b></b><i></i><small>Masstone</small><small>Tint</small></div>' +
+        '<div class="chipset">' + chip('Masstone', g.mass, g.measured) + chip('Tint', g.tint, g.measured) + '</div>' +
         '<div class="grade__body"><div class="grade__top"><h3>' + g.name + '</h3><span class="grade__ci">' + CI_NAME[g.ci] + '</span></div>' +
         '<p class="grade__remark">' + g.remark + '</p><dl class="rates">' + rates + '</dl></div></li>';
     }).join('');

@@ -5,7 +5,7 @@
 .cp-hero__media img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--zoom, 1.18)); transform-origin: 50% 60%; }
 .cp-hero__shade { position: sticky; top: 0; height: 100svh; margin-top: -100svh; background: linear-gradient(180deg, rgba(8, 12, 22, .55) 0%, rgba(8, 12, 22, .05) 40%, rgba(8, 12, 22, .75) 100%); opacity: var(--shade, .2); pointer-events: none; }
 .cp-hero__copy { position: sticky; top: 0; height: 100svh; margin-top: -100svh; display: grid; align-content: end; gap: 18px; padding-bottom: clamp(48px, 9vh, 96px); }
-.cp-hero__copy .crumbs { color: rgba(255, 255, 255, .72); }
+.cp-hero__copy .crumbs { color: rgba(255, 255, 255, .72); transform: translateY(var(--lift, 0)); }
 .cp-hero__copy h1 { text-shadow: 0 10px 40px rgba(0, 0, 0, .3); transform: translateY(var(--lift, 0)); }
 .cp-hero__lede { max-width: 46ch; font-size: clamp(16px, 1.4vw, 19px); color: rgba(255, 255, 255, .86); }
 .cp-hero__cue { position: absolute; top: calc(100svh - 54px); right: var(--gutter); font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .7); opacity: calc(1 - var(--p, 0) * 4); }
@@ -97,3 +97,17 @@
 .leader figcaption a:hover { color: #fff; text-decoration: underline; }
 .founder--facts { align-self: start; }
 @media (max-width: 700px) { .leaders { grid-template-columns: 1fr; } }
+
+/* Subhasri at a glance: a dark identity card beside the company story */
+.glance { position: sticky; top: 120px; align-self: start; display: grid; gap: 22px; padding: clamp(26px, 2.6vw, 36px); border-radius: 26px; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 80% at 100% 0%, rgba(26, 138, 74, .35), transparent 60%), radial-gradient(90% 70% at 0% 100%, rgba(35, 83, 192, .45), transparent 60%), #0f1b3d; box-shadow: 0 30px 60px -30px rgba(15, 27, 61, .55); }
+.glance__eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.glance__big { margin: 0; display: grid; gap: 6px; font-size: clamp(48px, 4.6vw, 64px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.glance__big span { font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: rgba(255, 255, 255, .7); }
+.glance__rows { margin: 0; display: grid; }
+.glance__rows div { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.glance__rows dt { font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.glance__rows dd { margin: 0; font-size: 16px; font-weight: 600; }
+.glance__marks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.glance__marks li { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); font-size: 12.5px; color: rgba(255, 255, 255, .9); }
+@media (max-width: 760px) { .glance { position: static; } }

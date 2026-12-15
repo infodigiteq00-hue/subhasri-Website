@@ -243,6 +243,7 @@ def blocks(root):
     import shade
     # (client's call, 15 Dec 2026: show the sheet's RGB exactly; shade.py only fills in grades never measured)
     for g, (m, t) in zip(clean, shade.display(clean)):
+        g['measured'] = bool(g['mass'])
         if not g['mass']:
             g['mass'], g['tint'] = m, t
     rgb = lambda c: 'rgb(%s, %s, %s)' % tuple(f'{float(v):g}' for v in c)

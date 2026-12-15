@@ -117,3 +117,16 @@
 .filters .chip { padding: 10px 16px; font-size: 14px; }
 .filters__count i { font-style: normal; color: var(--ink); font-weight: 500; }
 @media (hover: none) { .spec__ci::after { opacity: 1; } }
+
+/* paint chips: masstone and tint side by side, each with its exact RGB */
+.chipset { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px 16px 0; }
+.pchip { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.pchip i { display: block; height: 58px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(13, 20, 36, .08); transition: transform .4s var(--ease); }
+.grade:hover .pchip i { transform: translateY(-2px); }
+.pchip figcaption { display: grid; gap: 2px; }
+.pchip b { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pchip span { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-2); overflow-wrap: anywhere; }
+.pchip span::before { content: 'RGB '; color: var(--muted); }
+.pchip .pchip__na::before { content: none; }
+.pchip .pchip__na { color: var(--muted); }
+.pchip span { min-height: 2.7em; }

@@ -148,3 +148,13 @@ body.lb-open { overflow: hidden; }
 }
 .mnav__inner .btn { margin-left: 0; }
 .lb__btn[hidden], .lb__strip[hidden] { display: none; }
+
+/* phones: a compact certifications strip */
+@media (max-width: 760px) {
+  .footer__certs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 14px 8px; border-radius: 16px; }
+  .footer__certs a { gap: 6px; padding: 6px 2px; font-size: 11px; font-weight: 500; line-height: 1.3; }
+  .footer__certs img, .footer__mark { width: 46px; height: 46px; }
+  .footer__mark { font-size: 10px; border-width: 2px; }
+  .footer__mark em { font-size: 8px; }
+  .footer__mark--stars { font-size: 11px; }
+}

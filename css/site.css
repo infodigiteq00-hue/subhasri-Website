@@ -113,12 +113,21 @@ main, .site-footer { position: relative; z-index: 1; }
 .pig__slot::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -1.5%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(13, 20, 36, .22), rgba(13, 20, 36, 0)); opacity: var(--heap, 0); }
 @media (max-width: 760px) {
   .pig__text { top: 92px; transform: none; width: auto; left: var(--gutter) !important; right: var(--gutter) !important; }
-  .pig h2 { font-size: 44px; margin: 12px 0; }
+  .pig h2 { font-size: 38px; margin: 10px 0; }
   .pig__text > p { font-size: 14px; }
-  .pig__list, .pig__forms, .pig__also { display: none; }
-  .pig__slot { left: 5vw !important; right: 5vw !important; width: auto; bottom: 5svh; height: 32svh; }
-  .pig__earth { width: min(19svh, 44vw); bottom: calc(100% + 2svh); }
+  /* phones: keep the alpha / beta and green lists, as a compact list of names */
+  .pig__also { display: none; }
+  .pig__forms { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .pig__list { margin-top: 12px; }
+  .pig__forms .pig__list { margin-top: 0; }
+  .pig__list li { border-bottom: 1px solid var(--line); font-size: 13px; }
+  .pig__list a, .pig__forms .pig__list a { display: block; padding: 6px 0; }
+  .pig__list li span:last-child { display: none; }
+  .pig__sub { margin-bottom: 4px; font-size: 10.5px; }
+  .pig__slot { left: 5vw !important; right: 5vw !important; width: auto; bottom: 4svh; height: 27svh; }
+  .pig__earth { width: min(16svh, 40vw); bottom: calc(100% + 2svh); }
 }
+@media (max-width: 760px) and (max-height: 740px) { .pig__text > p { display: none; } }
 
 /* ── 5 · the range (coverflow + flip) ────────────────── */
 .range { position: relative; padding: clamp(90px, 11vw, 140px) 0 clamp(60px, 8vw, 100px); overflow: clip; background:
@@ -200,7 +209,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .cdet__meta span { font-size: 12px; padding: 6px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
 .certs__view { justify-self: start; }
 .certs__steps { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.certs__steps button { width: 100%; display: grid; gap: 4px; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; font-size: 12.5px; color: var(--muted); }
+.certs__steps li { display: flex; }
+.certs__steps button { width: 100%; display: grid; grid-template-rows: auto 1fr auto; align-content: stretch; min-height: 64px; gap: 4px; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; font-size: 12.5px; color: var(--muted); }
 .certs__steps span { font-weight: 600; color: var(--ink-2); }
 .certs__steps i { display: block; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; position: relative; }
 .certs__steps i::after { content: ""; position: absolute; inset: 0; background: var(--brand); transform-origin: 0 50%; transform: scaleX(var(--fill, 0)); }
@@ -262,7 +272,10 @@ main, .site-footer { position: relative; z-index: 1; }
 .award__year { width: 56px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 600; line-height: 1.15; color: #fff; background: var(--brand); padding: 6px; }
 .policy .sheet__foil, .award .sheet__foil { opacity: 0; transition: opacity .3s; }
 .tilt:hover .sheet__foil { opacity: .45; }
-@media (max-width: 900px) { .figures { grid-template-columns: 1fr 1fr; } .policies { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1280px) { .policies { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .figures { grid-template-columns: 1fr 1fr; } }
+.policy h3, .award h3, .policy b, .award b { overflow-wrap: break-word; hyphens: auto; }
+.policy > *, .award > * { min-width: 0; }
 @media (max-width: 560px) { .policies { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .seal__ring, .spark { animation: none; } }
 
@@ -424,4 +437,16 @@ main, .site-footer { position: relative; z-index: 1; }
   .marks__row img, .marks__seal { width: 72px; height: 72px; }
   .marks__seal { font-size: 15px; }
   .marks__seal em { font-size: 12px; }
+}
+
+/* ── phones: calmer "where our colour goes" cards and a tighter certificates scene ── */
+@media (max-width: 760px) {
+  .use { padding: 0 20px 22px; gap: 8px; border-radius: 16px; }
+  .use__band { height: 64px; margin: 0 -20px 6px; }
+  .use h3 { font-size: 22px; }
+  .use p { font-size: 14px; }
+  .uses__grid { gap: 12px; }
+  .certs { height: 380svh; }
+  .certs__pin { align-items: center; padding-top: 64px; }
+  .certs__stage { height: 30svh; }
 }
