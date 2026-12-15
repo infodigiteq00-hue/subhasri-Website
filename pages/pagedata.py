@@ -222,7 +222,7 @@ def blocks(root):
         for g in sec['grades']:
             (mr, mg, mb), (tr, tg, tb) = g['masstone'], g['tint']
             measured[g['name'].split()[-1]] = {'masstone_r': mr, 'masstone_g': mg, 'masstone_b': mb, 'tt_r': tr, 'tt_g': tg, 'tt_b': tb}
-    num = lambda v: round(float(v or 0))
+    num = lambda v: float(v or 0)   # exact values from the sheet
     clean, seen = [], {}
     for fam, _, uses, rows in gradelist.TABLES:
         for ci, code, text, marks in rows:
@@ -241,9 +241,11 @@ def blocks(root):
     # on-screen colours: measured swatches are near-identical, so shade.py lays them on the
     # colour-index path (reddish blue -> yellowish green) with their differences amplified
     import shade
+    # (client's call, 15 Dec 2026: show the sheet's RGB exactly; shade.py only fills in grades never measured)
     for g, (m, t) in zip(clean, shade.display(clean)):
-        g['mass'], g['tint'] = m, t
-    rgb = lambda c: 'rgb(%d,%d,%d)' % tuple(c)
+        if not g['mass']:
+            g['mass'], g['tint'] = m, t
+    rgb = lambda c: 'rgb(%s, %s, %s)' % tuple(f'{float(v):g}' for v in c)
     CIN = {'B15:0': 'PB 15:0', 'B15:1': 'PB 15:1', 'B15:2': 'PB 15:2', 'B15:3': 'PB 15:3', 'B15:4': 'PB 15:4', 'G7': 'PG 7', 'G36': 'PG 36'}
     groups = []
     for title, sub, cis in shade.GROUPS:
