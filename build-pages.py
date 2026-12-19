@@ -12,7 +12,7 @@ Run it after editing anything in pages/:   python3 build-pages.py
 import html, json, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-V = '82'   # cache-busting version for css/js
+V = '83'   # cache-busting version for css/js
 
 # the site menu: (label, [(title, href, hint), ...]) or (label, href)
 NAV = [
@@ -110,11 +110,11 @@ def footer(home=False):
       </div>
     </div>
     <ul class="footer__certs" aria-label="Certifications, registrations and ratings">
-      <li><a href="why-subhasri.html#reach"><b class="footer__mark" aria-hidden="true">REACH</b><span>REACH registered</span></a></li>
-      <li><a href="policy-certification.html#certificates"><img src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="56" height="56" loading="lazy"><span>EcoVadis Bronze</span></a></li>
-      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>9001</em><em>14001</em></b><span>ISO 9001 &amp; 14001</span></a></li>
-      <li><a href="policy-certification.html#certificates"><b class="footer__mark" aria-hidden="true">ISO<em>45001</em></b><span>ISO 45001 health &amp; safety</span></a></li>
-      <li><a href="policy-certification.html#policies"><b class="footer__mark" aria-hidden="true">QEMS</b><span>Quality &amp; environmental management</span></a></li>
+      <li><a href="why-subhasri.html#reach"><img class="footer__logo" src="assets/certs/mark-reach.webp" alt="" width="80" height="76" loading="lazy"><span>REACH registered<em>EU chemicals regulation</em></span></a></li>
+      <li><a href="policy-certification.html#certificates"><img class="footer__round" src="assets/certs/ecovadis-bronze-2025.webp" alt="" width="56" height="56" loading="lazy"><span>EcoVadis Bronze<em>Top 35%, 2025</em></span></a></li>
+      <li><a href="policy-certification.html#certificates"><img class="footer__logo" src="assets/certs/mark-bureau-veritas.webp" alt="" width="65" height="76" loading="lazy"><span>ISO 9001 &amp; 14001<em>Bureau Veritas</em></span></a></li>
+      <li><a href="policy-certification.html#certificates"><img class="footer__logo" src="assets/certs/mark-kvqa.webp" alt="" width="78" height="76" loading="lazy"><span>ISO 45001 health &amp; safety<em>KVQA Assessment</em></span></a></li>
+      <li><a href="policy-certification.html#policies"><img class="footer__doc" src="assets/certs/quality-env-policy-sm.webp" alt="" width="54" height="76" loading="lazy"><span>Quality &amp; environmental policy<em>Signed, Rev. 03 · 2020</em></span></a></li>
       <li><a href="policy-certification.html#certificates"><b class="footer__mark footer__mark--stars" aria-hidden="true">★★★</b><span>Three Star Export House</span></a></li>
     </ul>
     <div class="footer__base">

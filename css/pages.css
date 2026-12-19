@@ -65,6 +65,10 @@ body.menu-open { overflow: hidden; }
 .footer__certs a { display: grid; justify-items: center; align-content: start; gap: 10px; padding: 10px 4px; height: 100%; border-radius: 14px; text-align: center; color: var(--ink); font-size: 13.5px; font-weight: 600; line-height: 1.35; text-decoration: none; transition: background .2s, transform .2s; }
 .footer__certs a:hover { background: #fff; transform: translateY(-2px); }
 .footer__certs img { width: 76px; height: 76px; object-fit: contain; }
+.footer__certs .footer__logo { width: auto; border-radius: 6px; }
+.footer__certs .footer__doc { width: auto; background: #fff; padding: 3px; border-radius: 4px; box-shadow: 0 2px 8px rgba(15,27,61,.18); transform: rotate(-3deg); }
+.footer__certs .footer__round { border-radius: 50%; clip-path: circle(46%); }
+.footer__certs span em { display: block; font-style: normal; font-weight: 500; font-size: 12px; color: #5b6478; }
 .footer__mark { display: grid; place-content: center; width: 76px; height: 76px; border: 2.5px solid #1d4fb8; border-radius: 50%; background: #fff; font-size: 14px; font-weight: 700; letter-spacing: .02em; line-height: 1.05; color: #1d4fb8; }
 .footer__mark em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: #15893f; }
 .footer__mark--stars { border-color: #b8862b; color: #b8862b; font-size: 17px; }
